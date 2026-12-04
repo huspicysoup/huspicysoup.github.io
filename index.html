@@ -1,281 +1,278 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>huspicysoup — hot little games, served spicy</title>
-<meta name="description" content="huspicysoup is an independent game studio making bite-sized, juicy games for your phone. Home of Pop a Planet! Idle Ball Miner.">
-<meta name="theme-color" content="#07080a">
-<meta name="color-scheme" content="dark">
+<meta name="description" content="huspicysoup is a tiny independent game studio making bite-sized pixel games for your phone: Pop a Planet! and Cats Gonna Cat.">
+<meta name="theme-color" content="#0e0e0e">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://huspicysoup.github.io/">
 <meta property="og:title" content="huspicysoup — hot little games, served spicy">
-<meta property="og:description" content="Independent game studio. Home of Pop a Planet! Idle Ball Miner.">
+<meta property="og:description" content="A tiny independent game studio. Home of Pop a Planet! and Cats Gonna Cat.">
 <meta property="og:image" content="https://huspicysoup.github.io/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="apple-itunes-app" content="app-id=6838529060">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300..800;1,400&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/ark-pixel-10px-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
-<script>document.documentElement.classList.add('js');</script>
+<script>
+  // theme + language before first paint (no flash)
+  (function () {
+    var d = document.documentElement, t = null, l = null;
+    try { t = localStorage.getItem('hs-theme'); l = localStorage.getItem('hs-lang'); } catch (e) {}
+    var q = /[?&]lang=([\w-]+)/.exec(location.search);
+    if (q) l = q[1];
+    if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+    if (l) d.setAttribute('data-lang-pending', l);
+    d.classList.add('js');
+  })();
+</script>
 </head>
 <body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
-<!-- ───────────── BOOT / intro imprint ───────────── -->
-<div class="boot" id="boot" aria-hidden="true">
-  <div class="boot__inner">
-    <pre class="boot__log" id="bootLog"></pre>
-    <pre class="boot__logo" id="bootLogo"></pre>
-    <div class="boot__name" id="bootName" data-text="HUSPICYSOUP"></div>
-    <div class="boot__hint">press any key to skip <span class="caret"></span></div>
+<!-- ================= TOP BAR ================= -->
+<header class="top" id="top">
+  <div class="wrap top__in">
+    <a class="brand" href="#main" aria-label="huspicysoup">
+      <span class="brand__logo" data-logo="mini" aria-hidden="true"></span>
+      <span class="brand__name">HUSPICYSOUP</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#games"><span class="nav__no">01</span><span data-i18n="nav.games">Games</span></a>
+      <a href="#studio"><span class="nav__no">02</span><span data-i18n="nav.studio">Studio</span></a>
+      <a href="#contact"><span class="nav__no">03</span><span data-i18n="nav.contact">Contact</span></a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" id="themeBtn" type="button" data-i18n-attr="aria-label:theme.toggle" aria-label="Switch light / dark">
+        <span class="px-icon" data-icon="moon" aria-hidden="true"></span>
+      </button>
+      <div class="lang" id="lang">
+        <button class="lang__btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="langMenu" data-i18n-attr="aria-label:lang.label" aria-label="Language">
+          <span class="flag" id="langFlag" aria-hidden="true"></span>
+          <span class="lang__code" id="langCode">EN</span>
+          <span class="px-icon px-icon--caret" data-icon="caret" aria-hidden="true"></span>
+        </button>
+        <ul class="lang__menu" id="langMenu" role="listbox" tabindex="-1" hidden></ul>
+      </div>
+    </div>
   </div>
-  <div class="boot__shutter boot__shutter--top"></div>
-  <div class="boot__shutter boot__shutter--bottom"></div>
-</div>
-
-<!-- ───────────── sticky terminal bar ───────────── -->
-<header class="bar" id="bar">
-  <a class="bar__brand" href="#top" aria-label="huspicysoup home">
-    <img class="bar__logo" id="barLogo" src="assets/img/studio-logo.png" alt="" width="34" height="34">
-    <span class="bar__name">huspicysoup</span>
-  </a>
-  <div class="bar__path" aria-hidden="true"><span class="dim">~</span><span id="barPath">/</span><span class="caret"></span></div>
-  <nav class="bar__nav" aria-label="Main">
-    <a href="#games"><span class="dim">01</span> games</a>
-    <a href="#pop-a-planet"><span class="dim">02</span> pop-a-planet</a>
-    <a href="#studio"><span class="dim">03</span> studio</a>
-    <a href="#contact"><span class="dim">04</span> contact</a>
-  </nav>
-  <div class="bar__progress" aria-hidden="true"><span id="barProg">[··········]</span> <span id="barPct">0%</span></div>
 </header>
 
-<main id="top">
+<main id="main">
 
-  <!-- ───────────── HERO (parallax depth) ───────────── -->
-  <section class="hero" id="hero" data-path="/">
-    <canvas class="hero__stars layer" data-depth="0.15" id="stars" aria-hidden="true"></canvas>
-    <canvas class="hero__planet layer" data-depth="0.45" id="planet" aria-label="An ASCII planet. Click it to launch balls that dig into it."></canvas>
-    <img class="hero__mark layer" data-depth="0.9" src="assets/img/studio-mark.png" alt="" width="250" height="210" aria-hidden="true">
-
-    <div class="hero__hud layer" data-depth="0.7" aria-hidden="true">
-      <div>planet <b id="hudPlanet">MOON-01</b></div>
-      <div>balls&nbsp; <b id="hudBalls">0</b></div>
-      <div>dug&nbsp;&nbsp;&nbsp; <b id="hudDug">0%</b></div>
-      <div>cash&nbsp;&nbsp; <b id="hudCash">$0</b></div>
-      <div class="hud__tip">↳ tap the planet</div>
-    </div>
-
+  <!-- ================= HERO ================= -->
+  <section class="hero wrap">
     <div class="hero__copy">
-      <p class="prompt" data-reveal><span class="ok">➜</span> <span class="dim">~</span> ./huspicysoup --about</p>
-      <h1 class="hero__title">
-        <span class="line" data-scramble>Hot little games,</span>
-        <span class="line line--accent" data-scramble>served spicy.</span>
-      </h1>
-      <p class="hero__lede" data-reveal style="--d:.15s">An independent game studio cooking up bite‑sized, juicy games for your phone. Pixels, physics and a lot of things going <em>boom</em>.</p>
-      <div class="hero__cta" data-reveal style="--d:.3s">
-        <a class="btn btn--solid" href="#pop-a-planet"><span class="btn__b">[</span> ▶ play pop a planet <span class="btn__b">]</span></a>
-        <a class="btn" href="#games"><span class="btn__b">[</span> ls ./games <span class="btn__b">]</span></a>
+      <p class="kicker"><span class="kicker__sq" aria-hidden="true"></span><span data-i18n="hero.kicker">Independent game studio</span></p>
+      <h1 class="hero__title" data-i18n-html="hero.title">Hot little games,<br>served <em>spicy</em>.</h1>
+      <p class="hero__lede" data-i18n="hero.lede">We cook up bite-sized games for your phone: pixels, physics, and a lot of things going boom.</p>
+      <div class="hero__cta">
+        <a class="pbtn pbtn--solid" href="#games"><span class="pbtn__arrow" aria-hidden="true">▶</span><span data-i18n="hero.cta">See the menu</span></a>
+        <a class="pbtn" href="#contact" data-i18n="hero.cta2">Say hi</a>
       </div>
     </div>
 
-    <div class="hero__scroll" aria-hidden="true"><span>scroll</span><i></i></div>
-  </section>
-
-  <!-- ───────────── MARQUEE ───────────── -->
-  <section class="marquee" aria-label="What we make">
-    <div class="marquee__row" data-speed="1">
-      <div class="marquee__track">
-        <span>BOUNCE</span><b>✦</b><span class="o">DIG</span><b>✦</b><span>BLOW UP PLANETS</span><b>✦</b><span class="o">PIXELS</span><b>✦</b><span>PHYSICS</span><b>✦</b><span class="o">BOOM</span><b>✦</b>
-      </div>
-    </div>
-    <div class="marquee__row marquee__row--rev" data-speed="-0.8">
-      <div class="marquee__track marquee__track--small">
-        <span>// tiny team</span><b>▚</b><span>// big juice</span><b>▚</b><span>// plays offline</span><b>▚</b><span>// made with love &amp; chili</span><b>▚</b><span>// no internet required</span><b>▚</b>
-      </div>
-    </div>
-  </section>
-
-  <!-- ───────────── GAMES (hover layers) ───────────── -->
-  <section class="section games" id="games" data-path="/games">
-    <header class="section__head">
-      <p class="section__cmd" data-reveal><span class="dim">[01]</span> <span class="ok">$</span> ls -la ./games</p>
-      <h2 class="section__title" data-scramble>Games</h2>
-      <p class="section__sub" data-reveal>Everything we've shipped — and what's still in the oven.</p>
-    </header>
-    <div class="games__grid" id="gamesGrid"><!-- rendered from assets/js/games.js --></div>
-  </section>
-
-  <!-- ───────────── POP A PLANET: mask reveal ───────────── -->
-  <section class="reveal" id="pop-a-planet" data-path="/games/pop-a-planet">
-    <div class="reveal__sticky">
-      <div class="reveal__frame" id="revealFrame">
-        <img src="assets/games/pop-a-planet/reveal.webp" alt="Pop a Planet! gameplay: 23 balls launched and bouncing through the rock" width="2400" height="1104">
-        <canvas id="revealAscii" aria-hidden="true"></canvas>
-      </div>
-      <div class="reveal__text" id="revealText">
-        <p class="section__cmd"><span class="dim">[02]</span> <span class="ok">$</span> open ./games/pop-a-planet</p>
-        <h2 class="reveal__title">POP<br>A PLANET<span>!</span></h2>
-      </div>
-      <div class="reveal__meta" id="revealMeta">
-        <span>idle · arcade · ios</span>
-        <span>19 balls / 10 planets / ∞ booms</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ───────────── POP A PLANET: scroll story ───────────── -->
-  <section class="story" id="story" data-path="/games/pop-a-planet/how-to-play">
-    <div class="story__device-wrap">
-      <div class="story__device" id="device">
-        <div class="device__screen">
-          <img class="shot is-on" data-i="0" src="assets/games/pop-a-planet/shot-launch.webp" alt="Pop a Planet gameplay: a cross-shaped tunnel dug into the Moon" width="1600" height="736">
-          <img class="shot" data-i="1" src="assets/games/pop-a-planet/shot-bounce.webp" alt="23 balls launched and bouncing through rock" width="1600" height="736">
-          <img class="shot" data-i="2" src="assets/games/pop-a-planet/shot-skills.webp" alt="The skill tree with unlocked upgrades" width="1600" height="736">
-          <img class="shot" data-i="3" src="assets/games/pop-a-planet/shot-balls.webp" alt="Ball stats list: Bouncy, Drill, Poison and Lightning balls" width="1600" height="736">
-          <img class="shot" data-i="4" src="assets/games/pop-a-planet/shot-core.webp" alt="A deep tunnel reaching the planet's outer core" width="1600" height="736">
-          <div class="device__boom" id="boom" aria-hidden="true">BOOM</div>
+    <figure class="chef" id="chef">
+      <div class="chef__card">
+        <div class="chef__bar">
+          <span>SOUP.EXE</span>
+          <span class="chef__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+        <button class="chef__bowl" id="bowlBtn" type="button" data-i18n-attr="aria-label:chef.aria" aria-label="The huspicysoup logo, a smiling bowl of soup. Tap to add chili.">
+          <span class="bowl" id="bowl" data-logo="big"></span>
+          <span class="chef__pop" id="chefPop" aria-hidden="true"></span>
+        </button>
+        <div class="spice">
+          <span class="spice__label" data-i18n="chef.spice">Spice</span>
+          <span class="spice__bar" id="spiceBar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="spice__lvl" id="spiceLvl">0/5</span>
         </div>
       </div>
-      <div class="story__readout" aria-hidden="true">
-        <span id="storyNum">01/05</span>
-        <span id="storyBar">[██········]</span>
+      <figcaption class="chef__hint" data-i18n="chef.hint">Tap the soup to add chili.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ================= TICKER ================= -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <span>BOUNCE</span><b>✦</b><span>DIG</span><b>✦</b><span>BOOM</span><b>✦</b><span>FARM</span><b>✦</b><span>CATS</span><b>✦</b><span>PIXELS</span><b>✦</b><span>PHYSICS</span><b>✦</b><span>CHILI</span><b>✦</b>
+      <span>BOUNCE</span><b>✦</b><span>DIG</span><b>✦</b><span>BOOM</span><b>✦</b><span>FARM</span><b>✦</b><span>CATS</span><b>✦</b><span>PIXELS</span><b>✦</b><span>PHYSICS</span><b>✦</b><span>CHILI</span><b>✦</b>
+    </div>
+  </div>
+
+  <!-- ================= NOW COOKING (receipt) ================= -->
+  <section class="wrap now-wrap" aria-labelledby="nowTitle">
+    <div class="receipt">
+      <div class="receipt__head">
+        <h2 id="nowTitle" data-i18n="now.title">Now cooking</h2>
+        <span class="receipt__date" data-i18n="now.updated">Updated Dec 2026</span>
       </div>
-    </div>
-
-    <ol class="story__steps">
-      <li class="step" data-step="0">
-        <p class="step__k">01 — launch</p>
-        <h3>Drag back.<br>Let go.</h3>
-        <p>Fling a ball into the rock and watch it bounce, dig and earn cash all by itself. Then buy more balls. Then more.</p>
-      </li>
-      <li class="step" data-step="1">
-        <p class="step__k">02 — bounce</p>
-        <h3>One ball becomes<br>a thousand.</h3>
-        <p>Soon thousands of balls are chewing through the planet at once — layer by layer, all the way down.</p>
-      </li>
-      <li class="step" data-step="2">
-        <p class="step__k">03 — upgrade</p>
-        <h3>Light up the<br>skill tree.</h3>
-        <p>Break coloured ore to power up the ball that hit it. Earn skill points and unlock new balls and powers.</p>
-      </li>
-      <li class="step" data-step="3">
-        <p class="step__k">04 — collect</p>
-        <h3>19 kinds<br>of balls.</h3>
-        <p>Drill, Laser, Black Hole, Worm, Warp… every ball digs in its own way.</p>
-      </li>
-      <li class="step" data-step="4">
-        <p class="step__k">05 — boom</p>
-        <h3>Find the core.<br>Break it.</h3>
-        <p>The whole planet goes <b>BOOM</b>. Fly on to the next world for a bigger cash multiplier — and do it all again.</p>
-      </li>
-    </ol>
-  </section>
-
-  <!-- ───────────── BALLS marquee ───────────── -->
-  <section class="balls" aria-label="The 19 balls">
-    <p class="section__cmd balls__cmd" data-reveal><span class="ok">$</span> cat balls.json | wc -l <span class="dim">→</span> 19</p>
-    <div class="marquee__row" data-speed="0.6">
-      <div class="marquee__track balls__track" id="ballsTrack"></div>
-    </div>
-  </section>
-
-  <!-- ───────────── PLANETS (horizontal scroll) ───────────── -->
-  <section class="hscroll" id="planets" data-path="/games/pop-a-planet/planets">
-    <div class="hscroll__sticky">
-      <header class="hscroll__head">
-        <p class="section__cmd"><span class="ok">$</span> ls ./planets <span class="dim">| 10 results</span></p>
-        <h2 class="section__title" data-scramble>10 strange planets</h2>
-      </header>
-      <div class="hscroll__track" id="planetTrack"><!-- rendered by JS --></div>
-      <div class="hscroll__bar" aria-hidden="true"><i id="hscrollBar"></i></div>
-    </div>
-  </section>
-
-  <!-- ───────────── STATS + CTA ───────────── -->
-  <section class="section cta" data-path="/games/pop-a-planet/download">
-    <div class="stats">
-      <div class="stat" data-reveal><b data-count="19">0</b><span>kinds of balls</span></div>
-      <div class="stat" data-reveal style="--d:.08s"><b data-count="10">0</b><span>strange planets</span></div>
-      <div class="stat" data-reveal style="--d:.16s"><b data-count="1000" data-suffix="s">0</b><span>balls on screen</span></div>
-      <div class="stat" data-reveal style="--d:.24s"><b>offline</b><span>no internet needed</span></div>
-    </div>
-    <div class="cta__box" data-reveal>
-      <img class="cta__icon" src="assets/games/pop-a-planet/icon.webp" alt="Pop a Planet! app icon" width="512" height="512" loading="lazy">
-      <div class="cta__txt">
-        <p class="section__cmd"><span class="ok">$</span> install pop-a-planet</p>
-        <h2>Free to play.<br>Ads always optional.</h2>
-        <p class="dim">iPhone · English, 日本語, 한국어, 简体中文, 繁體中文, Français, Deutsch, Español, Português, Русский</p>
+      <ul class="receipt__list">
+        <li><span class="receipt__item" data-i18n="now.pop">Pop a Planet! 1.1.1</span><span class="receipt__dots"></span><span class="tag tag--live" data-i18n="status.live">Live</span></li>
+        <li><span class="receipt__item" data-i18n="now.cats">Cats Gonna Cat</span><span class="receipt__dots"></span><span class="tag tag--live" data-i18n="status.live">Live</span></li>
+        <li><span class="receipt__item" data-i18n="now.update">Next Pop a Planet! update</span><span class="receipt__dots"></span><span class="tag" data-i18n="status.simmer">Simmering</span></li>
+        <li><span class="receipt__item" data-i18n="now.next">A brand-new game</span><span class="receipt__dots"></span><span class="tag tag--dim" data-i18n="status.pot">In the pot</span></li>
+      </ul>
+      <div class="receipt__total">
+        <span data-i18n="now.total">Games served</span><b>02</b>
       </div>
-      <a class="btn btn--solid btn--big" href="https://apps.apple.com/app/id6838529060" target="_blank" rel="noopener"><span class="btn__b">[</span>  Download on the App Store ↗ <span class="btn__b">]</span></a>
+      <div class="barcode" id="barcode" aria-hidden="true"></div>
+      <p class="receipt__thanks" aria-hidden="true">* THANK YOU FOR PLAYING *</p>
     </div>
   </section>
 
-  <!-- ───────────── STUDIO ───────────── -->
-  <section class="section studio" id="studio" data-path="/studio">
-    <header class="section__head">
-      <p class="section__cmd" data-reveal><span class="dim">[03]</span> <span class="ok">$</span> cat ./studio/about.txt</p>
-      <h2 class="section__title" data-scramble>The kitchen</h2>
+  <!-- ================= GAMES ================= -->
+  <section class="wrap games" id="games">
+    <header class="sec">
+      <span class="sec__no">01</span>
+      <h2 class="sec__title" data-i18n="games.title">The Menu</h2>
+      <p class="sec__sub" data-i18n="games.sub">Everything we've served so far. Hover or tap a dish to see it in colour.</p>
+    </header>
+
+    <!-- Pop a Planet! -->
+    <article class="game" id="pop-a-planet">
+      <div class="game__media">
+        <div class="dish" tabindex="0">
+          <img class="dish__img" src="assets/games/pop-a-planet/reveal.webp" width="2400" height="1104" loading="lazy"
+               alt="Pop a Planet! gameplay: dozens of balls bouncing through a planet's rock">
+          <span class="dish__no">No.01</span>
+          <span class="dish__stamp" data-i18n="status.live">Live</span>
+        </div>
+        <div class="toy" id="planetToy">
+          <div class="toy__bar">
+            <span data-i18n="toy.title">Mini demo</span>
+            <span class="toy__hud"><span data-i18n="toy.dug">Dug</span> <b id="toyDug">0%</b> · <span data-i18n="toy.balls">Balls</span> <b id="toyBalls">0</b></span>
+          </div>
+          <canvas class="toy__cv" id="toyCv" width="64" height="64" data-i18n-attr="aria-label:toy.aria" aria-label="A tiny playable planet. Tap it to launch balls." role="img"></canvas>
+          <p class="toy__hint" data-i18n="toy.hint">Tap the planet to launch balls.</p>
+          <span class="toy__boom" id="toyBoom" aria-hidden="true" data-i18n="toy.boom">BOOM!</span>
+        </div>
+      </div>
+      <div class="game__info">
+        <img class="game__icon" src="assets/games/pop-a-planet/icon.webp" width="512" height="512" alt="" loading="lazy">
+        <p class="game__genre" data-i18n="pop.genre">Idle · Arcade</p>
+        <h3 class="game__title" data-i18n="pop.name">Pop a Planet!</h3>
+        <p class="game__desc" data-i18n="pop.desc">Fling a ball and watch it bounce and dig. Soon a thousand balls are chewing through the planet layer by layer, until you crack the core and the whole thing goes BOOM.</p>
+        <ul class="facts">
+          <li data-i18n="pop.f1">19 kinds of balls</li>
+          <li data-i18n="pop.f2">10 strange planets</li>
+          <li data-i18n="pop.f3">Free to play · ads optional</li>
+        </ul>
+        <p class="game__plat"><span class="px-icon" data-icon="phone" aria-hidden="true"></span><span data-i18n="plat.both">Android · iPhone</span></p>
+        <div class="game__links">
+          <a class="pbtn pbtn--solid" href="https://play.google.com/store/apps/details?id=com.huspicysoup.popaplanet" target="_blank" rel="noopener">Google Play <span aria-hidden="true">↗</span></a>
+          <a class="pbtn pbtn--solid" href="https://apps.apple.com/app/id6838529060" target="_blank" rel="noopener">App Store <span aria-hidden="true">↗</span></a>
+          <a class="pbtn pbtn--ghost" href="https://sites.google.com/view/popaplanet-privacy-huspicysoup" target="_blank" rel="noopener" data-i18n="btn.privacy">Privacy</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Cats Gonna Cat -->
+    <article class="game game--flip" id="cats-gonna-cat">
+      <div class="game__media">
+        <div class="dish" tabindex="0">
+          <img class="dish__img" src="assets/games/cats-gonna-cat/art.jpg" width="1024" height="500" loading="lazy"
+               alt="Cats Gonna Cat: a pixel cat holding wheat next to a farm stall and crop fields">
+          <span class="dish__no">No.02</span>
+          <span class="dish__stamp" data-i18n="status.live">Live</span>
+        </div>
+        <div class="catwalk" id="catwalk">
+          <button class="cat" id="cat" type="button" data-i18n-attr="aria-label:cats.toy" aria-label="Tap the cat.">
+            <span class="cat__sprite" id="catSprite" aria-hidden="true"></span>
+          </button>
+          <span class="catwalk__coins" aria-live="polite"><span class="px-icon" data-icon="coin" aria-hidden="true"></span> <b id="coins">0</b></span>
+          <span class="catwalk__hint" data-i18n="cats.toy">Tap the cat.</span>
+        </div>
+      </div>
+      <div class="game__info">
+        <img class="game__icon" src="assets/games/cats-gonna-cat/icon.png" width="256" height="256" alt="" loading="lazy">
+        <p class="game__genre" data-i18n="cats.genre">Idle farming · Cats</p>
+        <h3 class="game__title" data-i18n="cats.name">Cats Gonna Cat</h3>
+        <p class="game__desc" data-i18n="cats.desc">You tap, crops rain from the sky, and your cats carry them to the stall to sell. A cosy pixel farm you can pick up or put down whenever you like.</p>
+        <ul class="facts">
+          <li data-i18n="cats.f1">20 crops to grow</li>
+          <li data-i18n="cats.f2">113 abilities</li>
+          <li data-i18n="cats.f3">Buy once · no ads, no in-app purchases</li>
+        </ul>
+        <p class="game__plat"><span class="px-icon" data-icon="phone" aria-hidden="true"></span><span data-i18n="plat.android">Android</span></p>
+        <div class="game__links">
+          <a class="pbtn pbtn--solid" href="https://play.google.com/store/apps/details?id=com.huspicysoup.catsgonnacat" target="_blank" rel="noopener">Google Play <span aria-hidden="true">↗</span></a>
+          <a class="pbtn pbtn--ghost" href="https://huspicysoup.github.io/cats-gonna-cat-privacy/" target="_blank" rel="noopener" data-i18n="btn.privacy">Privacy</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================= STUDIO ================= -->
+  <section class="wrap studio" id="studio">
+    <header class="sec">
+      <span class="sec__no">02</span>
+      <h2 class="sec__title" data-i18n="studio.title">The Kitchen</h2>
+      <p class="sec__sub" data-i18n="studio.sub">A tiny independent game studio.</p>
     </header>
     <div class="studio__grid">
-      <div class="studio__term" data-reveal>
-        <div class="term__bar"><i></i><i></i><i></i><span>about.txt — 80×24</span></div>
-        <pre class="term__body" id="aboutTxt" data-type>huspicysoup is a tiny independent game studio.
-
-we like games you can pick up in five seconds
-and still be playing an hour later.
-
-the recipe:
-  ▸ one simple, satisfying verb
-  ▸ physics you can feel
-  ▸ pixels with personality
-  ▸ a pinch of chaos, then more chaos
-
-free to play. watching ads is always optional.
-your progress is saved on your device.
-
-more games are simmering.
-say hi: huspicysoup@gmail.com<span class="caret"></span></pre>
+      <div class="studio__text">
+        <p data-i18n="studio.p1">We like games you can pick up in five seconds and still be playing an hour later.</p>
+        <p data-i18n="studio.p2">Every game starts from the same recipe:</p>
+        <figure class="polaroid">
+          <div class="polaroid__img" tabindex="0"><img src="assets/img/studio-logo.png" width="640" height="640" loading="lazy"
+               alt="The huspicysoup studio logo in colour: a smiling pixel bowl of spicy soup"></div>
+          <figcaption data-i18n="studio.fig">fig.1 — the soup. It's smiling because it's spicy.</figcaption>
+        </figure>
       </div>
-      <figure class="studio__logo" data-reveal style="--d:.12s">
-        <div class="studio__tile"><img src="assets/img/studio-logo.png" alt="huspicysoup studio logo: a smiling pixel-art bowl of spicy soup" width="640" height="640" loading="lazy"></div>
-        <figcaption><span class="dim">fig.1</span> the soup. it's smiling because it's spicy.</figcaption>
-      </figure>
+      <ol class="recipe">
+        <li><span class="recipe__ico" data-icon="tap" aria-hidden="true"></span><span class="recipe__n">01</span><span data-i18n="recipe.1">One simple, satisfying verb</span></li>
+        <li><span class="recipe__ico" data-icon="ball" aria-hidden="true"></span><span class="recipe__n">02</span><span data-i18n="recipe.2">Physics you can feel</span></li>
+        <li><span class="recipe__ico" data-icon="heart" aria-hidden="true"></span><span class="recipe__n">03</span><span data-i18n="recipe.3">Pixels with personality</span></li>
+        <li><span class="recipe__ico" data-icon="boom" aria-hidden="true"></span><span class="recipe__n">04</span><span data-i18n="recipe.4">A pinch of chaos. Then more chaos.</span></li>
+      </ol>
     </div>
   </section>
 
-  <!-- ───────────── CONTACT / FOOTER ───────────── -->
-  <footer class="foot" id="contact" data-path="/contact">
-    <div class="foot__links">
-      <div>
-        <p class="section__cmd"><span class="dim">[04]</span> <span class="ok">$</span> ls ./links</p>
-        <ul>
-          <li><a href="mailto:huspicysoup@gmail.com">huspicysoup@gmail.com <span>↗</span></a></li>
-          <li><a href="https://apps.apple.com/app/id6838529060" target="_blank" rel="noopener">pop-a-planet@app-store <span>↗</span></a></li>
-          <li><a href="https://sites.google.com/view/popaplanet-privacy-huspicysoup" target="_blank" rel="noopener">pop-a-planet/privacy-policy <span>↗</span></a></li>
-          <li><a href="app-ads.txt">app-ads.txt <span>↗</span></a></li>
-        </ul>
-      </div>
-      <div class="foot__status">
-        <p><span class="led"></span> kitchen status: <b>cooking</b></p>
-        <p class="dim" id="footClock">--:--:--</p>
-      </div>
+  <!-- ================= CONTACT ================= -->
+  <section class="wrap contact" id="contact">
+    <header class="sec">
+      <span class="sec__no">03</span>
+      <h2 class="sec__title" data-i18n="contact.title">Say hi</h2>
+      <p class="sec__sub" data-i18n="contact.sub">Questions, bugs, business, or just a nice word. We read everything.</p>
+    </header>
+    <div class="mail">
+      <a class="mail__addr" href="mailto:huspicysoup@gmail.com"><span class="px-icon" data-icon="mail" aria-hidden="true"></span>huspicysoup@gmail.com</a>
+      <button class="pbtn" id="copyMail" type="button" data-i18n="contact.copy">Copy</button>
     </div>
-    <canvas class="foot__ascii" id="footAscii" role="img" aria-label="huspicysoup"></canvas>
-    <div class="foot__base">
-      <span>© <span id="year">2026</span> huspicysoup</span>
-      <span class="dim">built in a terminal · served hot</span>
-      <a href="#top">cd ~ ↑</a>
-    </div>
-  </footer>
+  </section>
 </main>
 
-<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
-<div class="fx" aria-hidden="true"></div>
+<!-- ================= FOOTER ================= -->
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div class="foot__brand">
+      <span class="brand__logo" data-logo="mini" aria-hidden="true"></span>
+      <div>
+        <p class="foot__name">HUSPICYSOUP</p>
+        <p class="foot__made" data-i18n="foot.made">Made with pixels. Served hot.</p>
+      </div>
+    </div>
+    <ul class="foot__links" data-i18n-attr="aria-label:foot.links" aria-label="Links">
+      <li><a href="https://sites.google.com/view/popaplanet-privacy-huspicysoup" target="_blank" rel="noopener" data-i18n="foot.privacyPop">Pop a Planet! privacy policy</a></li>
+      <li><a href="https://huspicysoup.github.io/cats-gonna-cat-privacy/" target="_blank" rel="noopener" data-i18n="foot.privacyCats">Cats Gonna Cat privacy policy</a></li>
+      <li><a href="app-ads.txt">app-ads.txt</a></li>
+    </ul>
+    <div class="foot__base">
+      <span>© <span id="year">2026</span> huspicysoup</span>
+      <a href="#top" class="foot__top"><span data-i18n="top">Back to top</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
 
-<script src="assets/js/games.js"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<p class="secret" aria-hidden="true">↑ ↑ ↓ ↓ ← → ← → B A</p>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/pixels.js"></script>
 <script src="assets/js/site.js"></script>
 </body>
 </html>
