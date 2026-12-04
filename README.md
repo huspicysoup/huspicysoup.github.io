@@ -11,7 +11,7 @@ Black & white pixel style. Plain static files, no build step (`.nojekyll` makes 
 | `assets/js/i18n.js` | every piece of text in 10 languages + the language list (flag, name) |
 | `assets/js/pixels.js` | all pixel art as text grids: the studio logo, flags, icons, the cat |
 | `assets/js/site.js` | language picker, light/dark, the spicy soup, the mini planet demo, the farm cat |
-| `assets/fonts/` | Ark Pixel 10px (SIL Open Font License, `ARK-PIXEL-OFL.txt`) |
+| `assets/fonts/` | Ark Pixel 10px for Latin / Cyrillic / Korean (`ARK-PIXEL-OFL.txt`) and Z Labs Pixel 12px for Chinese / Japanese (`ZLABS-PIXEL-OFL.txt`), both SIL Open Font License |
 | `app-ads.txt` | AdMob authorised sellers file. **Keep it at the site root, unchanged.** |
 
 ## Text and languages
@@ -20,7 +20,9 @@ Elements carry `data-i18n="key"` (text), `data-i18n-html="key"` (text with `<br>
 `data-i18n-attr="aria-label:key"`. Add the key to `STR.en` in `i18n.js` and to the other languages;
 a missing translation falls back to English. Links can share a language: `?lang=zh`, `?lang=ja` …
 
-Ark Pixel is used at multiples of 10px only (10, 20, 30, 40, 60) so every glyph lands on whole pixels.
+Every font-size / line-height is a multiple of the type unit `--u` so every glyph lands on whole pixels:
+`--u` is 10px (Ark Pixel 10px) and 12px for zh-CN / zh-TW / ja (Z Labs Pixel 12px). Write new sizes as
+`calc(var(--u) * 2)`, never as a fixed px value.
 
 ## Add a game
 
