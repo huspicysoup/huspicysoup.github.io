@@ -111,6 +111,23 @@
       var star = { '3,1': 1, '2,2': 1, '3,2': 1, '4,2': 1, '1,2': 1, '5,2': 1, '3,3': 1, '2,4': 1, '4,4': 1, '6,1': 1, '7,2': 1, '7,4': 1, '6,5': 1 };
       return grid(16, 11, function (x, y) { return star[x + ',' + y] ? '#ffde00' : '#de2910'; });
     },
+    hk: function () {
+      // white five-petal bauhinia on red
+      var art = [
+        '................',
+        '.......##.......',
+        '......####......',
+        '...##..##..##...',
+        '..####....####..',
+        '...###....###...',
+        '......#..#......',
+        '.....##..##.....',
+        '....###..###....',
+        '....##....##....',
+        '................'
+      ];
+      return grid(16, 11, function (x, y) { return art[y][x] === '#' ? '#ffffff' : '#de2910'; });
+    },
     jp: function () {
       return grid(16, 11, function (x, y) { var d = Math.hypot(x - 7.5, y - 5); return d < 3.3 ? '#bc002d' : '#ffffff'; });
     },
@@ -207,7 +224,7 @@
   }
 
   function flagSVG(code) {
-    if (code === 'tc') return null; // drawn as a text tile (see site.js)
+    if (!FLAGS[code]) return '';
     var g = FLAGS[code](), s = '<svg viewBox="0 0 16 11" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">';
     // merge runs of equal colour
     var rows = g.map(function (r) { return r; });

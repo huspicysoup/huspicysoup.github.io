@@ -13,7 +13,7 @@
   $$('[data-icon]').forEach(function (el) { el.innerHTML = PX.iconSVG(el.getAttribute('data-icon')); });
 
   function flagHTML(code) {
-    if (code === 'tc') return '<span class="flag flag--txt">繁</span>';
+
     return '<span class="flag">' + PX.flagSVG(code) + '</span>';
   }
 

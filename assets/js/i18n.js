@@ -3,7 +3,7 @@
 window.LANGS = [
   { code: 'en',  html: 'en',    flag: 'us', name: 'English',   short: 'EN' },
   { code: 'zh',  html: 'zh-CN', flag: 'cn', name: '简体中文',   short: '简' },
-  { code: 'zht', html: 'zh-TW', flag: 'tc', name: '繁體中文',   short: '繁' },
+  { code: 'zht', html: 'zh-TW', flag: 'hk', name: '繁體中文',   short: '繁' },
   { code: 'ja',  html: 'ja',    flag: 'jp', name: '日本語',     short: 'JA' },
   { code: 'ko',  html: 'ko',    flag: 'kr', name: '한국어',     short: 'KO' },
   { code: 'ru',  html: 'ru',    flag: 'ru', name: 'Русский',   short: 'RU' },
