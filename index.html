@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>huspicysoup — hot little games, served spicy</title>
-<meta name="description" content="huspicysoup is a tiny independent game studio making bite-sized pixel games for your phone: Pop a Planet! and Cats Gonna Cat.">
+<meta name="description" content="huspicysoup is a tiny independent game studio making bite-sized pixel games for your phone: Pop a Planet!, Cats Gonna Cat and Who would win?.">
 <meta name="theme-color" content="#0e0e0e">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://huspicysoup.github.io/">
 <meta property="og:title" content="huspicysoup — hot little games, served spicy">
-<meta property="og:description" content="A tiny independent game studio. Home of Pop a Planet! and Cats Gonna Cat.">
+<meta property="og:description" content="A tiny independent game studio. Home of Pop a Planet!, Cats Gonna Cat and Who would win?.">
 <meta property="og:image" content="https://huspicysoup.github.io/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="apple-itunes-app" content="app-id=6838529060">
 <link rel="preload" href="assets/fonts/ark-pixel-10px-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=3">
+<link rel="stylesheet" href="assets/css/site.css?v=4">
 <script>
   // theme + language before first paint (no flash)
   (function () {
@@ -98,8 +98,8 @@
   <!-- ================= TICKER ================= -->
   <div class="ticker" aria-hidden="true">
     <div class="ticker__track">
-      <span>BOUNCE</span><b>✦</b><span>DIG</span><b>✦</b><span>BOOM</span><b>✦</b><span>FARM</span><b>✦</b><span>CATS</span><b>✦</b><span>PIXELS</span><b>✦</b><span>PHYSICS</span><b>✦</b><span>CHILI</span><b>✦</b>
-      <span>BOUNCE</span><b>✦</b><span>DIG</span><b>✦</b><span>BOOM</span><b>✦</b><span>FARM</span><b>✦</b><span>CATS</span><b>✦</b><span>PIXELS</span><b>✦</b><span>PHYSICS</span><b>✦</b><span>CHILI</span><b>✦</b>
+      <span>BOUNCE</span><b>✦</b><span>DIG</span><b>✦</b><span>BOOM</span><b>✦</b><span>FARM</span><b>✦</b><span>CATS</span><b>✦</b><span>PIXELS</span><b>✦</b><span>PHYSICS</span><b>✦</b><span>CHILI</span><b>✦</b><span>FIGHT</span><b>✦</b>
+      <span>BOUNCE</span><b>✦</b><span>DIG</span><b>✦</b><span>BOOM</span><b>✦</b><span>FARM</span><b>✦</b><span>CATS</span><b>✦</b><span>PIXELS</span><b>✦</b><span>PHYSICS</span><b>✦</b><span>CHILI</span><b>✦</b><span>FIGHT</span><b>✦</b>
     </div>
   </div>
 
@@ -113,6 +113,7 @@
       <ul class="receipt__list">
         <li><span class="receipt__item" data-i18n="now.pop">Pop a Planet! 1.1.1</span><span class="receipt__dots"></span><span class="tag tag--live" data-i18n="status.live">Live</span></li>
         <li><span class="receipt__item" data-i18n="now.cats">Cats Gonna Cat</span><span class="receipt__dots"></span><span class="tag tag--live" data-i18n="status.live">Live</span></li>
+        <li><span class="receipt__item" data-i18n="now.bi">Who would win? · closed test</span><span class="receipt__dots"></span><span class="tag" data-i18n="status.simmer">Simmering</span></li>
         <li><span class="receipt__item" data-i18n="now.update">Next Pop a Planet! update</span><span class="receipt__dots"></span><span class="tag" data-i18n="status.simmer">Simmering</span></li>
         <li><span class="receipt__item" data-i18n="now.next">A brand-new game</span><span class="receipt__dots"></span><span class="tag tag--dim" data-i18n="status.pot">In the pot</span></li>
       </ul>
@@ -205,6 +206,34 @@
         </div>
       </div>
     </article>
+
+    <!-- Who would win? (赛博斗蛐蛐) -->
+    <article class="game" id="who-would-win">
+      <div class="game__media">
+        <div class="dish" tabindex="0">
+          <img class="dish__img" src="assets/games/who-would-win/art.jpg" width="1024" height="500" loading="lazy"
+               alt="Who would win?: two glowing shapes, a cat and a fan, face off around a pixel question mark">
+          <span class="dish__no">No.03</span>
+          <span class="dish__stamp" data-i18n="status.test">Testing</span>
+        </div>
+      </div>
+      <div class="game__info">
+        <img class="game__icon" src="assets/games/who-would-win/icon.png" width="256" height="256" alt="" loading="lazy">
+        <p class="game__genre" data-i18n="bi.genre">Party · AI</p>
+        <h3 class="game__title" data-i18n="bi.name">Who would win?</h3>
+        <p class="game__desc" data-i18n="bi.desc">Snap two things, anything at all. An unhinged AI referee makes them fight through 12 absurd rounds, with trash talk, objections and a full court record, then crowns a winner you can share.</p>
+        <ul class="facts">
+          <li data-i18n="bi.f1">12 new rounds every battle</li>
+          <li data-i18n="bi.f2">5 levels of absurdity</li>
+          <li data-i18n="bi.f3">Free to try · fight packs, no subscription</li>
+        </ul>
+        <p class="game__plat"><span class="px-icon" data-icon="phone" aria-hidden="true"></span><span data-i18n="plat.android">Android</span></p>
+        <div class="game__links">
+          <span class="tag tag--dim" data-i18n="bi.soon">Coming soon to Google Play</span>
+          <a class="pbtn pbtn--ghost" href="https://bi-server-production-0bc938fa.up.railway.app/privacy" target="_blank" rel="noopener" data-i18n="btn.privacy">Privacy</a>
+        </div>
+      </div>
+    </article>
   </section>
 
   <!-- ================= STUDIO ================= -->
@@ -260,6 +289,7 @@
     <ul class="foot__links" data-i18n-attr="aria-label:foot.links" aria-label="Links">
       <li><a href="https://sites.google.com/view/popaplanet-privacy-huspicysoup" target="_blank" rel="noopener" data-i18n="foot.privacyPop">Pop a Planet! privacy policy</a></li>
       <li><a href="https://huspicysoup.github.io/cats-gonna-cat-privacy/" target="_blank" rel="noopener" data-i18n="foot.privacyCats">Cats Gonna Cat privacy policy</a></li>
+      <li><a href="https://bi-server-production-0bc938fa.up.railway.app/privacy" target="_blank" rel="noopener" data-i18n="foot.privacyBi">Who would win? privacy policy</a></li>
       <li><a href="app-ads.txt">app-ads.txt</a></li>
     </ul>
     <div class="foot__base">
@@ -272,8 +302,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <p class="secret" aria-hidden="true">↑ ↑ ↓ ↓ ← → ← → B A</p>
 
-<script src="assets/js/i18n.js?v=3"></script>
-<script src="assets/js/pixels.js?v=3"></script>
-<script src="assets/js/site.js?v=3"></script>
+<script src="assets/js/i18n.js?v=4"></script>
+<script src="assets/js/pixels.js?v=4"></script>
+<script src="assets/js/site.js?v=4"></script>
 </body>
 </html>
