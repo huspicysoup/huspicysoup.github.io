@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>huspicysoup — hot little games, served spicy</title>
-<meta name="description" content="huspicysoup is a tiny independent game studio making bite-sized pixel games for your phone: Pop a Planet!, Cats Gonna Cat and Who would win?.">
+<meta name="description" content="huspicysoup is a tiny independent game studio making bite-sized pixel games for your phone: Pop a Planet!, Cats Gonna Cat, Who would win? and Tuanzi Dig!.">
 <meta name="theme-color" content="#0e0e0e">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://huspicysoup.github.io/">
 <meta property="og:title" content="huspicysoup — hot little games, served spicy">
-<meta property="og:description" content="A tiny independent game studio. Home of Pop a Planet!, Cats Gonna Cat and Who would win?.">
+<meta property="og:description" content="A tiny independent game studio. Home of Pop a Planet!, Cats Gonna Cat, Who would win? and Tuanzi Dig!.">
 <meta property="og:image" content="https://huspicysoup.github.io/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="apple-itunes-app" content="app-id=6838529060">
 <link rel="preload" href="assets/fonts/ark-pixel-10px-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=4">
+<link rel="stylesheet" href="assets/css/site.css?v=5">
 <script>
   // theme + language before first paint (no flash)
   (function () {
@@ -114,6 +114,7 @@
         <li><span class="receipt__item" data-i18n="now.pop">Pop a Planet! 1.1.1</span><span class="receipt__dots"></span><span class="tag tag--live" data-i18n="status.live">Live</span></li>
         <li><span class="receipt__item" data-i18n="now.cats">Cats Gonna Cat</span><span class="receipt__dots"></span><span class="tag tag--live" data-i18n="status.live">Live</span></li>
         <li><span class="receipt__item" data-i18n="now.bi">Who would win? · closed test</span><span class="receipt__dots"></span><span class="tag" data-i18n="status.simmer">Simmering</span></li>
+        <li><span class="receipt__item" data-i18n="now.tz">Tuanzi Dig! · in development</span><span class="receipt__dots"></span><span class="tag" data-i18n="status.simmer">Simmering</span></li>
         <li><span class="receipt__item" data-i18n="now.update">Next Pop a Planet! update</span><span class="receipt__dots"></span><span class="tag" data-i18n="status.simmer">Simmering</span></li>
         <li><span class="receipt__item" data-i18n="now.next">A brand-new game</span><span class="receipt__dots"></span><span class="tag tag--dim" data-i18n="status.pot">In the pot</span></li>
       </ul>
@@ -133,8 +134,35 @@
       <p class="sec__sub" data-i18n="games.sub">Everything we've served so far. Hover or tap a dish to see it in colour.</p>
     </header>
 
+    <!-- Tuanzi Dig! (团子大作战) -->
+    <article class="game" id="tuanzi-dig">
+      <div class="game__media">
+        <div class="dish" tabindex="0">
+          <img class="dish__img" src="assets/games/tuanzi-dig/art.jpg" width="1024" height="500" loading="lazy"
+               alt="Tuanzi Dig!: a seaside home camp, a little tuanzi blasting through cave blocks, and a jellyfish boss fight">
+          <span class="dish__no">No.04</span>
+          <span class="dish__stamp" data-i18n="status.simmer">Simmering</span>
+        </div>
+      </div>
+      <div class="game__info">
+        <img class="game__icon" src="assets/games/tuanzi-dig/icon.png" width="512" height="512" alt="" loading="lazy">
+        <p class="game__genre" data-i18n="tz.genre">Dig · Auto-shooter</p>
+        <h3 class="game__title" data-i18n="tz.name">Tuanzi Dig!</h3>
+        <p class="game__desc" data-i18n="tz.desc">Drag a squishy little tuanzi down into a giant cave. It shoots every block in reach while your torch burns down. When the light runs out, the dark spits you back home, where your gems buy new skills for a faster, deeper dive.</p>
+        <ul class="facts">
+          <li data-i18n="tz.f1">10 caves, 10 bosses</li>
+          <li data-i18n="tz.f2">30 buddies to rescue</li>
+          <li data-i18n="tz.f3">365 skill levels to unlock</li>
+        </ul>
+        <p class="game__plat"><span class="px-icon" data-icon="phone" aria-hidden="true"></span><span data-i18n="plat.both">Android · iPhone</span></p>
+        <div class="game__links">
+          <span class="tag tag--dim" data-i18n="tz.soon">Coming soon to mobile</span>
+        </div>
+      </div>
+    </article>
+
     <!-- Pop a Planet! -->
-    <article class="game" id="pop-a-planet">
+    <article class="game game--flip" id="pop-a-planet">
       <div class="game__media">
         <div class="dish" tabindex="0">
           <img class="dish__img" src="assets/games/pop-a-planet/reveal.webp" width="2400" height="1104" loading="lazy"
@@ -172,7 +200,7 @@
     </article>
 
     <!-- Cats Gonna Cat -->
-    <article class="game game--flip" id="cats-gonna-cat">
+    <article class="game" id="cats-gonna-cat">
       <div class="game__media">
         <div class="dish" tabindex="0">
           <img class="dish__img" src="assets/games/cats-gonna-cat/art.jpg" width="1024" height="500" loading="lazy"
@@ -208,7 +236,7 @@
     </article>
 
     <!-- Who would win? (赛博斗蛐蛐) -->
-    <article class="game" id="who-would-win">
+    <article class="game game--flip" id="who-would-win">
       <div class="game__media">
         <div class="dish" tabindex="0">
           <img class="dish__img" src="assets/games/who-would-win/art.jpg" width="1024" height="500" loading="lazy"
@@ -234,6 +262,7 @@
         </div>
       </div>
     </article>
+
   </section>
 
   <!-- ================= STUDIO ================= -->
@@ -302,8 +331,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <p class="secret" aria-hidden="true">↑ ↑ ↓ ↓ ← → ← → B A</p>
 
-<script src="assets/js/i18n.js?v=4"></script>
-<script src="assets/js/pixels.js?v=4"></script>
-<script src="assets/js/site.js?v=4"></script>
+<script src="assets/js/i18n.js?v=5"></script>
+<script src="assets/js/pixels.js?v=5"></script>
+<script src="assets/js/site.js?v=5"></script>
 </body>
 </html>
