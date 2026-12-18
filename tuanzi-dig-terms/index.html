@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms of Service · Tuanzi Dig!</title>
+<meta name="description" content="Terms of service for the mobile game Tuanzi Dig! by huspicysoup.">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script>
+  // theme + language before first paint (same storage keys as the main site)
+  (function () {
+    var d = document.documentElement, t = null;
+    try { t = localStorage.getItem('hs-theme'); } catch (e) {}
+    if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+    d.classList.add('js');
+  })();
+</script>
+<style>
+  /* Tuanzi Dig! terms of service. Tokens match assets/css/site.css. Pixel font for headings, system font for the policy text. */
+  @font-face { font-family: 'Ark'; src: url('../assets/fonts/ark-pixel-10px-latin.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'ZLabs CN'; src: url('../assets/fonts/zlabs-pixel-12px-cn.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'ZLabs HC'; src: url('../assets/fonts/zlabs-pixel-12px-hc.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'ZLabs JP'; src: url('../assets/fonts/zlabs-pixel-12px-jp.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'Ark KR'; src: url('../assets/fonts/ark-pixel-10px-ko.woff2') format('woff2'); font-display: swap; }
+
+  :root {
+    --bg: #0e0e0e; --fg: #f1f1ec; --mute: #85857f; --grid: #1a1a1a;
+    --px: 4px;
+    --font: 'Ark', ui-monospace, 'Courier New', monospace;
+    --text: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --u: 10px;
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] { --bg: #f1f1ec; --fg: #0e0e0e; --mute: #6b6b66; --grid: #e0e0da; color-scheme: light; }
+  :lang(zh-CN) { --font: 'ZLabs CN', 'Ark', ui-monospace, monospace; --u: 12px; }
+  :lang(zh-TW) { --font: 'ZLabs HC', 'Ark', ui-monospace, monospace; --u: 12px; }
+  :lang(ja)    { --font: 'ZLabs JP', 'Ark', ui-monospace, monospace; --u: 12px; }
+  :lang(ko)    { --font: 'Ark KR', 'Ark', ui-monospace, monospace; }
+
+  * { box-sizing: border-box; }
+  html { background: var(--bg); color: var(--fg); -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0 auto; max-width: calc(var(--u) * 80); padding: calc(var(--u) * 3) calc(var(--u) * 2) calc(var(--u) * 6);
+    font-family: var(--text); font-size: calc(var(--u) * 1.6); line-height: calc(var(--u) * 2.6);
+  }
+  a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 4px; }
+  .px { font-family: var(--font); -webkit-font-smoothing: none; font-smooth: never; }
+
+  .top { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 2); margin-bottom: calc(var(--u) * 3); }
+  .back { font-family: var(--font); font-size: calc(var(--u) * 2); line-height: calc(var(--u) * 3); text-decoration: none; color: var(--mute); }
+  .back:hover { color: var(--fg); }
+
+  .head { display: flex; align-items: center; gap: calc(var(--u) * 2); border-bottom: var(--px) solid var(--fg); padding-bottom: calc(var(--u) * 2); }
+  .head img { width: calc(var(--u) * 8); height: calc(var(--u) * 8); image-rendering: pixelated; border: var(--px) solid var(--fg); flex: none; }
+  .head h1 { margin: 0; font-family: var(--font); font-weight: normal; font-size: calc(var(--u) * 3); line-height: calc(var(--u) * 4); -webkit-font-smoothing: none; }
+  .head p { margin: 0; font-family: var(--font); color: var(--mute); font-size: calc(var(--u) * 2); line-height: calc(var(--u) * 3); }
+
+  .langs li { --u: 10px; }
+  .langs { --u: 10px; display: flex; flex-wrap: wrap; gap: calc(var(--u) * 0.8); margin: calc(var(--u) * 2) 0 0; padding: 0; list-style: none; }
+  .langs a {
+    display: block; font-family: var(--font); font-size: calc(var(--u) * 2); line-height: calc(var(--u) * 3);
+    padding: 0 calc(var(--u) * 1); border: var(--px) solid var(--grid); text-decoration: none; color: var(--mute);
+  }
+  .langs a:hover { color: var(--fg); border-color: var(--mute); }
+  .langs a[aria-current="true"] { color: var(--bg); background: var(--fg); border-color: var(--fg); }
+  /* buttons keep their own type unit whatever language the page is in; the CJK ones get 12px from :lang() above */
+  .langs a:lang(zh-CN), .langs a:lang(zh-TW), .langs a:lang(ja) { line-height: calc(var(--u) * 2.5); }
+
+  .pp { margin-top: calc(var(--u) * 4); }
+  .js .pp[hidden] { display: none; }
+  .pp h2 { font-family: var(--font); font-weight: normal; font-size: calc(var(--u) * 3); line-height: calc(var(--u) * 4); margin: 0 0 calc(var(--u) * 1); -webkit-font-smoothing: none; }
+  .pp h3 {
+    font-family: var(--font); font-weight: normal; font-size: calc(var(--u) * 2); line-height: calc(var(--u) * 3);
+    margin: calc(var(--u) * 3) 0 calc(var(--u) * 1); padding-top: calc(var(--u) * 1.6); border-top: var(--px) solid var(--grid); -webkit-font-smoothing: none;
+  }
+  .pp p, .pp ul { margin: 0 0 calc(var(--u) * 1.2); }
+  .pp ul { padding-left: calc(var(--u) * 2.4); }
+  .pp li { margin-bottom: calc(var(--u) * 0.6); }
+  .meta { color: var(--mute); }
+  .short { border: var(--px) solid var(--fg); padding: calc(var(--u) * 1.4) calc(var(--u) * 2) calc(var(--u) * 0.4); margin: calc(var(--u) * 2) 0; }
+  .short h3 { border: 0; padding: 0; margin-top: 0; }
+  .note { color: var(--mute); font-size: calc(var(--u) * 1.4); line-height: calc(var(--u) * 2.2); }
+  @media (max-width: 480px) { .pp h2 { font-size: calc(var(--u) * 2); line-height: calc(var(--u) * 3); } }
+  .foot { margin-top: calc(var(--u) * 6); border-top: var(--px) solid var(--fg); padding-top: calc(var(--u) * 2); font-family: var(--font); color: var(--mute); font-size: calc(var(--u) * 2); line-height: calc(var(--u) * 3); }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <a class="back" href="../" id="back">← huspicysoup</a>
+</div>
+
+<header class="head">
+  <img src="../assets/games/tuanzi-dig/icon.png" width="512" height="512" alt="">
+  <div>
+    <h1>Tuanzi Dig!</h1>
+    <p lang="zh-CN">团子大作战</p>
+  </div>
+</header>
+
+<nav aria-label="Language">
+  <ul class="langs">
+    <li><a href="#en" lang="en" data-l="en">English</a></li>
+    <li><a href="#zh" lang="zh-CN" data-l="zh">简体中文</a></li>
+    <li><a href="#zht" lang="zh-TW" data-l="zht">繁體中文</a></li>
+    <li><a href="#ja" lang="ja" data-l="ja">日本語</a></li>
+    <li><a href="#ko" lang="ko" data-l="ko">한국어</a></li>
+    <li><a href="#ru" lang="ru" data-l="ru">Русский</a></li>
+    <li><a href="#fr" lang="fr" data-l="fr">Français</a></li>
+    <li><a href="#de" lang="de" data-l="de">Deutsch</a></li>
+    <li><a href="#es" lang="es" data-l="es">Español</a></li>
+    <li><a href="#pt" lang="pt-BR" data-l="pt">Português</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<!-- ============================================================ English (the authoritative version) -->
+<section class="pp" id="en" lang="en" data-title="Terms of Service · Tuanzi Dig!">
+  <h2>Terms of Service</h2>
+  <p class="meta">Last updated: 18 December 2026<br>
+    App: Tuanzi Dig! (团子大作战) for Android and iOS<br>
+    Developer: huspicysoup<br>
+    Contact: <a href="mailto:huspicysoup@gmail.com">huspicysoup@gmail.com</a></p>
+
+  <div class="short">
+    <h3>In short</h3>
+    <ul>
+      <li>The game is free to play. Every purchase is optional.</li>
+      <li>Star Sugar, Gems, Tickets and gear only work inside the game. They have no cash value and cannot be exchanged for money.</li>
+      <li>Payments and refunds are handled by Google Play or the App Store.</li>
+      <li>Your save is stored only on your device. One-time purchases can be restored, but other progress is lost if the app’s data is deleted.</li>
+    </ul>
+  </div>
+
+  <h3>1. About these terms</h3>
+  <p>These terms are an agreement between you and huspicysoup, the independent developer of Tuanzi Dig! (“the game”). By downloading or playing the game, you agree to them. If you do not agree, please do not use the game. The terms of the store you got the game from also apply: the <a href="https://play.google.com/about/play-terms/" target="_blank" rel="noopener">Google Play Terms of Service</a>, or on the App Store, Apple’s <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Licensed Application End User License Agreement</a>. Our <a class="pplink" href="../tuanzi-dig-privacy/">Privacy Policy</a> explains how data is handled. Nothing in these terms limits the rights you have under the consumer protection laws of your country.</p>
+
+  <h3>2. Who can play</h3>
+  <p>The game is meant for players aged 13 and over. If you are under the age of majority where you live, please read these terms with a parent or guardian, and ask them before you buy anything.</p>
+
+  <h3>3. Your licence to play</h3>
+  <p>We give you a personal, non-exclusive, non-transferable and revocable licence to install the game on devices you own or control and to play it for non-commercial purposes. The game is licensed to you, not sold. You may not copy, sell, rent or redistribute the game, or decompile or modify it, except where the law expressly allows this.</p>
+
+  <h3>4. Star Sugar and other in-game items</h3>
+  <p>Star Sugar, Gems, Tickets, Shards, gear and other in-game items (“items”) are part of the game, not your property. You get a limited right to use them in the game. Items have no cash value. They cannot be exchanged for money or goods, and cannot be sold or transferred to other players or outside the game. Star Sugar is used for gacha pulls. Once an item has been delivered or used, it counts as consumed. To keep the game fair and fun, we may adjust its balance, including what items do and how they are earned.</p>
+
+  <h3>5. Purchases and refunds</h3>
+  <ul>
+    <li>All purchases are made through Google Play or the App Store and follow the store’s payment terms. The store shows the price in your local currency before you pay.</li>
+    <li>Refunds are handled by the store under its own policy: request one through <a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener">Google Play</a> or <a href="https://support.apple.com/118223" target="_blank" rel="noopener">Apple</a>. We never receive your payment details, so we cannot issue refunds ourselves.</li>
+    <li><strong>Monthly Card · 30 Days:</strong> gives Star Sugar right away, then one reward a day in the game for 30 days. It does not renew automatically. A daily reward that is not claimed that day cannot be claimed later.</li>
+    <li><strong>Season Expedition Pass:</strong> unlocks the premium reward track of the current 30-day season only.</li>
+    <li>One-time purchases are linked to your store account and can be brought back with <strong>Restore Purchases</strong> in Settings. Star Sugar, Tickets and other items already delivered to your save are not delivered again when you restore.</li>
+    <li>If you were charged but did not receive your items, email us with the order number (the Google Play order ID or Apple receipt) and we will help. You can also ask the store for a refund directly.</li>
+  </ul>
+
+  <h3>6. Gacha (random rewards)</h3>
+  <p>Gacha pulls give random gear. The odds for each rarity and the guaranteed (pity) counts are shown on the <strong>Odds &amp; Pity</strong> page next to the gacha, before you pull. Duplicate gear turns into Shards. If the odds change, we update that page before the change takes effect.</p>
+
+  <h3>7. Rewarded videos</h3>
+  <p>A video plays only when you choose to watch one. The reward is given after the video finishes. If you close it early or it fails to load, you get no reward and the daily count is not used. Videos are not always available: this depends on your network, region and privacy choices. Each reward has a daily limit. <strong>Skip Videos (Permanent)</strong> lets you claim these rewards without watching, with the same daily limits.</p>
+
+  <h3>8. Your save data</h3>
+  <p>Your progress is saved only on your device. There is no account and no cloud save. Uninstalling the game or clearing its data deletes your progress, and we cannot recover it. Device backups (such as Android backup or iCloud) follow your system settings. See the <a class="pplink" href="../tuanzi-dig-privacy/">Privacy Policy</a> for details.</p>
+
+  <h3>9. Fair play</h3>
+  <p>Please do not use cheats, hacks or modified versions of the game, do not tamper with save data, purchases or ad rewards, and do not exploit bugs. If you find a bug, we would love to hear about it. We may fix such problems in updates.</p>
+
+  <h3>10. Our content</h3>
+  <p>All of the game’s content, including art, characters, music, sound, text and code, belongs to huspicysoup or its licensors. Fonts and third-party components in the game are used under their own licences.</p>
+
+  <h3>11. Changes to the game and liability</h3>
+  <p>We work to keep the game running well, but to the extent permitted by law, it is provided “as is”, without warranties of any kind. We may update, change or stop offering the game or parts of it. To the extent permitted by law, we are not liable for indirect or consequential losses, or for the loss of save data stored on your device.</p>
+
+  <h3>12. Changes to these terms</h3>
+  <p>If these terms change, we will update this page and the date at the top. If you keep playing after a change, the new terms apply.</p>
+
+  <h3>13. Contact</h3>
+  <p>Questions about these terms: <a href="mailto:huspicysoup@gmail.com">huspicysoup@gmail.com</a></p>
+</section>
+
+<!-- ============================================================ 简体中文 -->
+<section class="pp" id="zh" lang="zh-CN" data-title="用户协议 · 团子大作战">
+  <h2>用户协议</h2>
+  <p class="meta">更新日期：2026 年 12 月 18 日<br>
+    应用：团子大作战（Tuanzi Dig!），Android 与 iOS 版<br>
+    开发者：huspicysoup<br>
+    联系邮箱：<a href="mailto:huspicysoup@gmail.com">huspicysoup@gmail.com</a></p>
+
+  <div class="short">
+    <h3>简要说明</h3>
+    <ul>
+      <li>游戏免费游玩，所有购买都是自愿的。</li>
+      <li>星糖、宝石、抽奖券、装备等只能在游戏里使用，没有现金价值，不能换成钱。</li>
+      <li>付款和退款由 Google Play 或 App Store 处理。</li>
+      <li>存档只保存在你的设备上。一次性购买可以恢复；清除应用数据后，其他进度无法找回。</li>
+    </ul>
+  </div>
+
+  <h3>1. 关于本协议</h3>
+  <p>本协议是你与《团子大作战》（以下称「本游戏」）的独立开发者 huspicysoup 之间的约定。下载或游玩本游戏，即表示你同意本协议；如果不同意，请不要使用本游戏。你下载本游戏所用商店的条款同样适用：<a href="https://play.google.com/about/play-terms/" target="_blank" rel="noopener">Google Play 服务条款</a>，或 App Store 上 Apple 的<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">《许可应用最终用户许可协议》</a>。数据如何处理，请看我们的<a class="pplink" href="../tuanzi-dig-privacy/">《隐私政策》</a>。本协议不会限制你所在国家或地区的消费者保护法赋予你的权利。</p>
+
+  <h3>2. 谁可以玩</h3>
+  <p>本游戏面向 13 岁及以上的玩家。如果你未达到所在地的法定成年年龄，请和父母或监护人一起阅读本协议，并在购买前征得他们同意。</p>
+
+  <h3>3. 游戏使用许可</h3>
+  <p>我们授予你个人、非独占、不可转让、可撤销的许可：你可以在自己拥有或控制的设备上安装本游戏，并以非商业目的游玩。本游戏是授权你使用，而不是卖给你。除非法律明确允许，你不得复制、出售、出租或再分发本游戏，也不得反编译或修改本游戏。</p>
+
+  <h3>4. 星糖和其他游戏内物品</h3>
+  <p>星糖、宝石、抽奖券、碎片、装备和其他游戏内物品（统称「物品」）是游戏内容的一部分，不是你的财产；你获得的是在游戏中使用它们的有限权利。物品没有现金价值，不能兑换成现金或实物，也不能出售或转让给其他玩家或带出游戏。星糖用于扭蛋。物品发放或使用后即视为已消耗。为了让游戏保持公平和好玩，我们可能调整游戏数值，包括物品的作用和获得方式。</p>
+
+  <h3>5. 购买与退款</h3>
+  <ul>
+    <li>所有购买都通过 Google Play 或 App Store 完成，适用商店的付款条款。付款前，商店会以当地货币显示价格。</li>
+    <li>退款由商店按其政策处理，请通过 <a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener">Google Play</a> 或 <a href="https://support.apple.com/118223" target="_blank" rel="noopener">Apple</a> 申请。我们收不到你的付款信息，所以无法自行退款。</li>
+    <li><strong>月卡 · 30 天：</strong>购买后立即获得星糖，之后 30 天内每天可以在游戏里领一次奖励。不会自动续费。当天没领的奖励不能补领。</li>
+    <li><strong>本期远征证：</strong>只解锁当前这一期（30 天）的远征高级奖励线。</li>
+    <li>一次性购买与你的商店账号绑定，可以在「设置」里点<strong>「恢复购买」</strong>找回。已经发到存档里的星糖、抽奖券等物品，不会因为恢复购买而再发一次。</li>
+    <li>如果扣了款却没收到物品，请带上订单号（Google Play 订单号或 Apple 收据）发邮件给我们，我们会协助处理。你也可以直接向商店申请退款。</li>
+  </ul>
+
+  <h3>6. 扭蛋（随机奖励）</h3>
+  <p>扭蛋会随机获得装备。各品质的概率和保底次数，抽之前就能在扭蛋旁边的<strong>「概率与保底」</strong>页面看到。重复的装备会变成碎片。如果概率有变化，我们会在变化生效前更新这个页面。</p>
+
+  <h3>7. 激励视频</h3>
+  <p>只有你主动选择观看时才会播放视频。视频看完才发奖励；中途关闭或加载失败时不发奖励，也不扣当天次数。视频不一定随时都有，这取决于网络、地区和你的隐私选择。每种奖励都有每日次数上限。<strong>「免看视频（永久）」</strong>可以不看视频直接领这些奖励，每日次数上限不变。</p>
+
+  <h3>8. 你的存档</h3>
+  <p>游戏进度只保存在你的设备上，没有账号，也没有云存档。卸载游戏或清除应用数据会删除进度，我们无法帮你恢复。设备备份（如 Android 备份或 iCloud）按你的系统设置进行。详情见<a class="pplink" href="../tuanzi-dig-privacy/">《隐私政策》</a>。</p>
+
+  <h3>9. 公平游戏</h3>
+  <p>请不要使用外挂、作弊工具或修改版游戏，不要篡改存档、购买或广告奖励，也不要利用程序漏洞。发现漏洞欢迎告诉我们。我们可能会在更新中修复这类问题。</p>
+
+  <h3>10. 我们的内容</h3>
+  <p>本游戏的美术、角色、音乐、音效、文字和程序等全部内容，归 huspicysoup 或其授权方所有。游戏里用到的字体和第三方组件，按各自的许可协议使用。</p>
+
+  <h3>11. 游戏变更与责任</h3>
+  <p>我们会尽力让游戏稳定运行，但在法律允许的范围内，本游戏按「现状」提供，不作任何保证。我们可能更新、修改或停止提供本游戏或其中一部分内容。在法律允许的范围内，我们不对间接或附带损失负责，也不对你设备上存档的丢失负责。</p>
+
+  <h3>12. 协议变更</h3>
+  <p>本协议有变化时，我们会更新本页面和顶部的日期。变更后继续游玩，即表示新的协议适用于你。</p>
+
+  <h3>13. 联系我们</h3>
+  <p>关于本协议的问题：<a href="mailto:huspicysoup@gmail.com">huspicysoup@gmail.com</a></p>
+</section>
+
+<!-- ============================================================ 繁體中文 -->
+<section class="pp" id="zht" lang="zh-TW" data-title="使用者條款 · 團子大作戰">
+  <h2>使用者條款</h2>
+  <p class="meta">更新日期：2026 年 12 月 18 日<br>
+    應用程式：團子大作戰（Tuanzi Dig!），Android 與 iOS 版<br>
+    開發者：huspicysoup<br>
+    聯絡信箱：<a href="mailto:huspicysoup@gmail.com">huspicysoup@gmail.com</a></p>
+
+  <div class="short">
+    <h3>簡要說明</h3>
+    <ul>
+      <li>遊戲免費遊玩，所有購買都是自願的。</li>
+      <li>星糖、寶石、抽獎券、裝備等只能在遊戲裡使用，沒有現金價值，不能換成錢。</li>
+      <li>付款和退款由 Google Play 或 App Store 處理。</li>
+      <li>存檔只保存在你的裝置上。一次性購買可以恢復；清除應用程式資料後，其他進度無法找回。</li>
+    </ul>
+  </div>
+
+  <h3>1. 關於本條款</h3>
+  <p>本條款是你與《團子大作戰》（以下稱「本遊戲」）的獨立開發者 huspicysoup 之間的約定。下載或遊玩本遊戲，即表示你同意本條款；如果不同意，請不要使用本遊戲。你下載本遊戲所用商店的條款同樣適用：<a href="https://play.google.com/about/play-terms/" target="_blank" rel="noopener">Google Play 服務條款</a>，或 App Store 上 Apple 的<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">《授權應用程式終端使用者授權協議》</a>。資料如何處理，請看我們的<a class="pplink" href="../tuanzi-dig-privacy/">《隱私權政策》</a>。本條款不會限制你所在國家或地區的消費者保護法賦予你的權利。</p>
+
+  <h3>2. 誰可以玩</h3>
+  <p>本遊戲適合 13 歲以上的玩家。如果你未達所在地的法定成年年齡，請和父母或監護人一起閱讀本條款，並在購買前取得他們同意。</p>
+
+  <h3>3. 遊戲使用授權</h3>
+  <p>我們授予你個人、非專屬、不可轉讓、可撤銷的授權：你可以在自己擁有或控制的裝置上安裝本遊戲，並以非商業目的遊玩。本遊戲是授權你使用，而不是賣給你。除非法律明確允許，你不得複製、出售、出租或再散布本遊戲，也不得反編譯或修改本遊戲。</p>
+
+  <h3>4. 星糖和其他遊戲內物品</h3>
+  <p>星糖、寶石、抽獎券、碎片、裝備和其他遊戲內物品（統稱「物品」）是遊戲內容的一部分，不是你的財產；你取得的是在遊戲中使用它們的有限權利。物品沒有現金價值，不能兌換成現金或實物，也不能出售或轉讓給其他玩家或帶出遊戲。星糖用於扭蛋。物品發放或使用後即視為已消耗。為了讓遊戲保持公平和好玩，我們可能調整遊戲數值，包括物品的作用和取得方式。</p>
+
+  <h3>5. 購買與退款</h3>
+  <ul>
+    <li>所有購買都透過 Google Play 或 App Store 完成，適用商店的付款條款。付款前，商店會以當地貨幣顯示價格。</li>
+    <li>退款由商店依其政策處理，請透過 <a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener">Google Play</a> 或 <a href="https://support.apple.com/118223" target="_blank" rel="noopener">Apple</a> 申請。我們收不到你的付款資訊，所以無法自行退款。</li>
+    <li><strong>月卡 · 30 天：</strong>購買後立即獲得星糖，之後 30 天內每天可以在遊戲裡領一次獎勵。不會自動續訂。當天沒領的獎勵不能補領。</li>
+    <li><strong>本期遠征證：</strong>只解鎖目前這一期（30 天）的遠征高級獎勵線。</li>
+    <li>一次性購買與你的商店帳號綁定，可以在「設定」裡點<strong>「恢復購買」</strong>找回。已經發到存檔裡的星糖、抽獎券等物品，不會因為恢復購買而再發一次。</li>
+    <li>如果扣了款卻沒收到物品，請附上訂單編號（Google Play 訂單編號或 Apple 收據）寄信給我們，我們會協助處理。你也可以直接向商店申請退款。</li>
+  </ul>
+
+  <h3>6. 扭蛋（隨機獎勵）</h3>
+  <p>扭蛋會隨機獲得裝備。各品質的機率和保底次數，抽之前就能在扭蛋旁邊的<strong>「機率與保底」</strong>頁面看到。重複的裝備會變成碎片。如果機率有變化，我們會在變化生效前更新這個頁面。</p>
+
+  <h3>7. 獎勵影片</h3>
+  <p>只有你主動選擇觀看時才會播放影片。影片看完才發獎勵；中途關閉或載入失敗時不發獎勵，也不扣當天次數。影片不一定隨時都有，這取決於網路、地區和你的隱私選擇。每種獎勵都有每日次數上限。<strong>「免看影片（永久）」</strong>可以不看影片直接領這些獎勵，每日次數上限不變。</p>
+
+  <h3>8. 你的存檔</h3>
+  <p>遊戲進度只保存在你的裝置上，沒有帳號，也沒有雲端存檔。解除安裝遊戲或清除應用程式資料會刪除進度，我們無法幫你恢復。裝置備份（如 Android 備份或 iCloud）依你的系統設定進行。詳情見<a class="pplink" href="../tuanzi-dig-privacy/">《隱私權政策》</a>。</p>
+
+  <h3>9. 公平遊戲</h3>
+  <p>請不要使用外掛、作弊工具或修改版遊戲，不要竄改存檔、購買或廣告獎勵，也不要利用程式漏洞。發現漏洞歡迎告訴我們。我們可能會在更新中修正這類問題。</p>
+
+  <h3>10. 我們的內容</h3>
+  <p>本遊戲的美術、角色、音樂、音效、文字和程式等全部內容，屬於 huspicysoup 或其授權方所有。遊戲裡用到的字型和第三方元件，依各自的授權條款使用。</p>
+
+  <h3>11. 遊戲變更與責任</h3>
+  <p>我們會盡力讓遊戲穩定運作，但在法律允許的範圍內，本遊戲按「現狀」提供，不作任何保證。我們可能更新、修改或停止提供本遊戲或其中一部分內容。在法律允許的範圍內，我們不對間接或附帶損失負責，也不對你裝置上存檔的遺失負責。</p>
+
+  <h3>12. 條款變更</h3>
+  <p>本條款有變化時，我們會更新本頁面和頂部的日期。變更後繼續遊玩，即表示新的條款適用於你。</p>
+
+  <h3>13. 聯絡我們</h3>
+  <p>關於本條款的問題：<a href="mailto:huspicysoup@gmail.com">huspicysoup@gmail.com</a></p>
+</section>
+
+<!-- ============================================================ 日本語 -->
+<section class="pp" id="ja" lang="ja" data-title="利用規約 · Tuanzi Dig!">
+  <h2>利用規約</h2>
+  <p class="meta">最終更新日：2026年12月18日<br>
+    アプリ：Tuanzi Dig!（团子大作战）Android・iOS 版<br>
+    開発者：huspicysoup<br>
+    連絡先：<a href="mailto:huspicysoup@gmail.com">huspicysoup@gmail.com</a></p>
+
+  <div class="short">
+    <h3>概要</h3>
+    <ul>
+      <li>基本プレイ無料です。購入はすべて任意です。</li>
+      <li>星ざとう、ジェム、ガチャチケット、装備などはゲーム内でのみ使えます。現金価値はなく、お金に換えることはできません。</li>
+      <li>支払いと返金は Google Play または App Store が行います。</li>
+      <li>セーブデータは端末内にのみ保存されます。買い切りの購入は復元できますが、アプリのデータを消去するとその他の進行状況は戻せません。</li>
+    </ul>
+  </div>
+
+  <h3>1. この規約について</h3>
+  <p>本規約は、あなたと Tuanzi Dig!（以下「本ゲーム」）の個人開発者 huspicysoup との間の取り決めです。本ゲームをダウンロードまたはプレイすると、本規約に同意したものとみなされます。同意できない場合は、本ゲームを利用しないでください。本ゲームを入手したストアの規約も適用されます（<a href="https://play.google.com/about/play-terms/" target="_blank" rel="noopener">Google Play 利用規約</a>、または App Store の場合は Apple の<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">「ライセンス済みアプリケーションのエンドユーザ使用許諾契約」</a>）。データの取り扱いについては<a class="pplink" href="../tuanzi-dig-privacy/">プライバシーポリシー</a>をご覧ください。本規約は、お住まいの国や地域の消費者保護法で認められたあなたの権利を制限するものではありません。</p>
+
+  <h3>2. 対象年齢</h3>
+  <p>本ゲームは 13 歳以上の方を対象としています。お住まいの地域の成年年齢に達していない場合は、保護者の方と一緒に本規約を読み、購入の前に保護者の同意を得てください。</p>
+
+  <h3>3. 利用の許諾</h3>
+  <p>私たちはあなたに、あなたが所有または管理する端末に本ゲームをインストールし、非営利目的でプレイするための、個人的・非独占的・譲渡不可・取消可能な利用権を許諾します。本ゲームは販売ではなく、利用の許諾です。法律で明示的に認められる場合を除き、本ゲームを複製、販売、貸与、再配布すること、また逆コンパイルや改変をすることはできません。</p>
+
+  <h3>4. 星ざとうなどのゲーム内アイテム</h3>
+  <p>星ざとう、ジェム、ガチャチケット、かけら、装備などのゲーム内アイテム（以下「アイテム」）はゲームの一部であり、あなたの財産ではありません。あなたが得るのは、ゲーム内でそれらを使う限定的な権利です。アイテムに現金価値はなく、現金や物品と交換したり、他のプレイヤーやゲームの外へ売却・譲渡したりすることはできません。星ざとうはガチャに使います。付与または使用されたアイテムは消費済みとなります。ゲームを公平で楽しく保つため、アイテムの効果や入手方法を含むゲームバランスを調整することがあります。</p>
+
+  <h3>5. 購入と返金</h3>
+  <ul>
+    <li>購入はすべて Google Play または App Store を通じて行われ、各ストアの支払い条件に従います。価格は支払いの前にストアで現地通貨で表示されます。</li>
+    <li>返金は各ストアの規定に従って行われます。<a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener">Google Play</a> または <a href="https://support.apple.com/118223" target="_blank" rel="noopener">Apple</a> にお申し込みください。私たちは支払い情報を受け取らないため、直接返金することはできません。</li>
+    <li><strong>マンスリーカード · 30日：</strong>購入するとすぐに星ざとうを受け取り、その後 30 日間、ゲーム内で毎日 1 回報酬を受け取れます。自動更新はされません。その日に受け取らなかった報酬は、後から受け取れません。</li>
+    <li><strong>今シーズンの遠征パス：</strong>現在のシーズン（30 日間）の遠征プレミアム報酬ラインだけを解放します。</li>
+    <li>買い切りの購入はストアのアカウントに紐づいており、設定の<strong>「購入を復元」</strong>で取り戻せます。すでにセーブデータに付与された星ざとうやチケットなどは、復元しても再付与されません。</li>
+    <li>支払ったのにアイテムが届かない場合は、注文番号（Google Play の注文番号または Apple のレシート）を添えてメールでご連絡ください。対応をお手伝いします。ストアに直接返金を申請することもできます。</li>
+  </ul>
+
+  <h3>6. ガチャ（ランダム報酬）</h3>
+  <p>ガチャでは装備がランダムに手に入ります。各レアリティの確率と天井の回数は、引く前にガチャの横にある<strong>「確率と天井」</strong>ページで確認できます。重複した装備はかけらになります。確率を変更する場合は、変更が有効になる前にこのページを更新します。</p>
+
+  <h3>7. リワード動画</h3>
+  <p>動画は、あなたが自分で視聴を選んだときだけ再生されます。報酬は動画を最後まで見たあとに付与されます。途中で閉じた場合や読み込みに失敗した場合は、報酬は付与されず、その日の回数も消費されません。動画はネットワーク、地域、プライバシーの選択によって利用できないことがあります。報酬にはそれぞれ 1 日の回数上限があります。<strong>「動画スキップ（永久）」</strong>があれば動画を見ずにこれらの報酬を受け取れますが、1 日の上限は変わりません。</p>
+
+  <h3>8. セーブデータ</h3>
+  <p>進行状況は端末内にだけ保存されます。アカウントやクラウドセーブはありません。アンインストールやアプリのデータ消去を行うと進行状況は削除され、私たちは復元できません。端末のバックアップ（Android のバックアップや iCloud など）はシステムの設定に従います。詳しくは<a class="pplink" href="../tuanzi-dig-privacy/">プライバシーポリシー</a>をご覧ください。</p>
+
+  <h3>9. 公正なプレイ</h3>
+  <p>チートツールや改造版のゲームを使ったり、セーブデータ・購入・広告報酬を改ざんしたり、不具合を悪用したりしないでください。不具合を見つけたら、ぜひ教えてください。こうした問題はアップデートで修正することがあります。</p>
+
+  <h3>10. 私たちのコンテンツ</h3>
+  <p>本ゲームのアート、キャラクター、音楽、効果音、テキスト、プログラムなど、すべてのコンテンツは huspicysoup またはそのライセンサーに帰属します。ゲーム内のフォントやサードパーティのコンポーネントは、それぞれのライセンスに従って使用しています。</p>
+
+  <h3>11. ゲームの変更と責任</h3>
+  <p>私たちは本ゲームが安定して動くよう努めますが、法律で認められる範囲で、本ゲームは「現状のまま」提供され、いかなる保証もしません。本ゲームまたはその一部を更新、変更、または提供終了することがあります。法律で認められる範囲で、私たちは間接的・付随的な損害や、端末内のセーブデータの消失について責任を負いません。</p>
+
+  <h3>12. 規約の変更</h3>
+  <p>本規約を変更した場合は、このページと冒頭の日付を更新します。変更後もプレイを続けた場合は、新しい規約が適用されます。</p>
+
+  <h3>13. お問い合わせ</h3>
+  <p>本規約に関するご質問：<a href="mailto:huspicysoup@gmail.com">huspicysoup@gmail.com</a></p>
+</section>
+
+<!-- ============================================================ 한국어 -->
+<section class="pp" id="ko" lang="ko" data-title="이용약관 · Tuanzi Dig!">
+  <h2>이용약관</h2>
+  <p class="meta">최종 업데이트: 2026년 12월 18일<br>
+    앱: Tuanzi Dig!(团子大作战) Android 및 iOS<br>
+    개발자: huspicysoup<br>
+    문의: <a href="mailto:huspicysoup@gmail.com">huspicysoup@gmail.com</a></p>
+
+  <div class="short">
+    <h3>요약</h3>
+    <ul>
+      <li>게임은 무료로 플레이할 수 있으며, 모든 구매는 선택 사항입니다.</li>
+      <li>별사탕, 보석, 뽑기권, 장비 등은 게임 안에서만 쓸 수 있습니다. 현금 가치가 없으며 돈으로 바꿀 수 없습니다.</li>
+      <li>결제와 환불은 Google Play 또는 App Store에서 처리합니다.</li>
+      <li>저장 데이터는 기기에만 저장됩니다. 일회성 구매는 복원할 수 있지만, 앱 데이터를 지우면 다른 진행 상황은 되찾을 수 없습니다.</li>
+    </ul>
+  </div>
+
+  <h3>1. 약관에 대하여</h3>
+  <p>이 약관은 귀하와 Tuanzi Dig!(이하 "게임")의 인디 개발자 huspicysoup 사이의 약속입니다. 게임을 다운로드하거나 플레이하면 이 약관에 동의하는 것으로 봅니다. 동의하지 않는다면 게임을 이용하지 마세요. 게임을 받은 스토어의 약관도 함께 적용됩니다: <a href="https://play.google.com/about/play-terms/" target="_blank" rel="noopener">Google Play 서비스 약관</a> 또는 App Store의 경우 Apple의 <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">라이선스가 부여된 애플리케이션 최종 사용자 사용권 계약</a>. 데이터 처리 방식은 <a class="pplink" href="../tuanzi-dig-privacy/">개인정보처리방침</a>을 참고하세요. 이 약관은 귀하가 거주하는 국가의 소비자 보호법에 따른 권리를 제한하지 않습니다.</p>
+
+  <h3>2. 이용 연령</h3>
+  <p>이 게임은 13세 이상 플레이어를 대상으로 합니다. 거주 지역의 성년 연령에 이르지 않았다면 부모님이나 보호자와 함께 이 약관을 읽고, 구매하기 전에 동의를 받으세요.</p>
+
+  <h3>3. 이용 허락</h3>
+  <p>저희는 귀하가 소유하거나 관리하는 기기에 게임을 설치하고 비상업적 목적으로 플레이할 수 있도록 개인적이고 비독점적이며 양도할 수 없고 철회 가능한 이용권을 부여합니다. 게임은 판매되는 것이 아니라 이용이 허락되는 것입니다. 법률이 명시적으로 허용하는 경우를 제외하고, 게임을 복제, 판매, 대여, 재배포하거나 디컴파일 또는 수정할 수 없습니다.</p>
+
+  <h3>4. 별사탕 및 기타 게임 내 아이템</h3>
+  <p>별사탕, 보석, 뽑기권, 조각, 장비 및 기타 게임 내 아이템(이하 "아이템")은 게임의 일부이며 귀하의 재산이 아닙니다. 귀하는 게임 안에서 이를 사용할 수 있는 제한된 권리를 얻습니다. 아이템은 현금 가치가 없고, 현금이나 물품으로 교환하거나 다른 플레이어 또는 게임 밖으로 판매·양도할 수 없습니다. 별사탕은 뽑기에 사용됩니다. 지급되거나 사용된 아이템은 소비된 것으로 봅니다. 게임을 공정하고 재미있게 유지하기 위해 아이템의 효과와 획득 방법을 포함한 게임 밸런스를 조정할 수 있습니다.</p>
+
+  <h3>5. 구매 및 환불</h3>
+  <ul>
+    <li>모든 구매는 Google Play 또는 App Store를 통해 이루어지며, 각 스토어의 결제 약관을 따릅니다. 결제 전에 스토어에서 현지 통화로 가격이 표시됩니다.</li>
+    <li>환불은 각 스토어의 정책에 따라 처리됩니다. <a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener">Google Play</a> 또는 <a href="https://support.apple.com/118223" target="_blank" rel="noopener">Apple</a>을 통해 요청하세요. 저희는 결제 정보를 받지 않으므로 직접 환불할 수 없습니다.</li>
+    <li><strong>월간 카드 · 30일:</strong> 구매 즉시 별사탕을 받고, 이후 30일 동안 게임에서 하루 한 번 보상을 받을 수 있습니다. 자동으로 갱신되지 않습니다. 그날 받지 않은 보상은 나중에 받을 수 없습니다.</li>
+    <li><strong>이번 시즌 원정 패스:</strong> 현재 시즌(30일)의 원정 프리미엄 보상 라인만 잠금 해제합니다.</li>
+    <li>일회성 구매는 스토어 계정에 연결되어 있어, 설정의 <strong>구매 복원</strong>으로 되찾을 수 있습니다. 이미 저장 데이터에 지급된 별사탕, 뽑기권 등은 복원해도 다시 지급되지 않습니다.</li>
+    <li>결제되었는데 아이템을 받지 못했다면 주문 번호(Google Play 주문 번호 또는 Apple 영수증)와 함께 이메일로 연락해 주세요. 해결을 도와드리겠습니다. 스토어에 직접 환불을 요청할 수도 있습니다.</li>
+  </ul>
+
+  <h3>6. 뽑기(무작위 보상)</h3>
+  <p>뽑기를 하면 장비가 무작위로 나옵니다. 등급별 확률과 천장 횟수는 뽑기 전에 뽑기 옆의 <strong>확률 및 천장</strong> 페이지에서 확인할 수 있습니다. 중복 장비는 조각으로 바뀝니다. 확률이 바뀌면 변경이 적용되기 전에 이 페이지를 업데이트합니다.</p>
+
+  <h3>7. 보상형 영상</h3>
+  <p>영상은 귀하가 직접 보기를 선택할 때만 재생됩니다. 보상은 영상을 끝까지 본 뒤 지급됩니다. 중간에 닫거나 불러오지 못하면 보상이 지급되지 않으며 그날의 횟수도 차감되지 않습니다. 영상은 네트워크, 지역, 개인정보 선택에 따라 이용하지 못할 수 있습니다. 각 보상에는 하루 횟수 제한이 있습니다. <strong>광고 건너뛰기 (영구)</strong>가 있으면 영상을 보지 않고 이 보상을 받을 수 있으며, 하루 제한은 그대로입니다.</p>
+
+  <h3>8. 저장 데이터</h3>
+  <p>진행 상황은 기기에만 저장됩니다. 계정이나 클라우드 저장은 없습니다. 게임을 삭제하거나 앱 데이터를 지우면 진행 상황이 삭제되며, 저희는 이를 복구할 수 없습니다. 기기 백업(Android 백업, iCloud 등)은 시스템 설정을 따릅니다. 자세한 내용은 <a class="pplink" href="../tuanzi-dig-privacy/">개인정보처리방침</a>을 참고하세요.</p>
+
+  <h3>9. 공정한 플레이</h3>
+  <p>치트, 해킹 도구, 변조된 게임을 사용하거나 저장 데이터·구매·광고 보상을 조작하지 말고, 버그를 악용하지 마세요. 버그를 발견하면 알려 주시면 감사하겠습니다. 이런 문제는 업데이트로 수정할 수 있습니다.</p>
+
+  <h3>10. 저희의 콘텐츠</h3>
+  <p>게임의 아트, 캐릭터, 음악, 효과음, 텍스트, 코드 등 모든 콘텐츠는 huspicysoup 또는 그 라이선스 제공자에게 속합니다. 게임에 쓰인 글꼴과 서드파티 구성 요소는 각각의 라이선스에 따라 사용됩니다.</p>
+
+  <h3>11. 게임 변경 및 책임</h3>
+  <p>저희는 게임이 안정적으로 돌아가도록 노력하지만, 법률이 허용하는 범위에서 게임은 "있는 그대로" 제공되며 어떠한 보증도 하지 않습니다. 게임 또는 그 일부를 업데이트, 변경하거나 제공을 중단할 수 있습니다. 법률이 허용하는 범위에서 저희는 간접적·부수적 손해나 기기에 저장된 데이터의 손실에 대해 책임지지 않습니다.</p>
+
+  <h3>12. 약관 변경</h3>
+  <p>이 약관이 바뀌면 이 페이지와 상단의 날짜를 업데이트합니다. 변경 후에도 계속 플레이하면 새 약관이 적용됩니다.</p>
+
+  <h3>13. 문의</h3>
+  <p>이 약관에 관한 문의: <a href="mailto:huspicysoup@gmail.com">huspicysoup@gmail.com</a></p>
+</section>
+
+<!-- ============================================================ Русский -->
+<section class="pp" id="ru" lang="ru" data-title="Пользовательское соглашение · Tuanzi Dig!">
+  <h2>Пользовательское соглашение</h2>
+  <p class="meta">Обновлено: 18 декабря 2026 г.<br>
+    Приложение: Tuanzi Dig! (团子大作战) для Android и iOS<br>
+    Разработчик: huspicysoup<br>
+    Контакт: <a href="mailto:huspicysoup@gmail.com">huspicysoup@gmail.com</a></p>
+
+  <div class="short">
+    <h3>Коротко</h3>
+    <ul>
+      <li>Игра бесплатная. Все покупки необязательны.</li>
+      <li>Звёздный сахар, самоцветы, билеты и снаряжение действуют только внутри игры. У них нет денежной стоимости, и их нельзя обменять на деньги.</li>
+      <li>Оплату и возвраты обрабатывают Google Play или App Store.</li>
+      <li>Сохранение хранится только на вашем устройстве. Разовые покупки можно восстановить, но остальной прогресс пропадёт, если удалить данные приложения.</li>
+    </ul>
+  </div>
+
+  <h3>1. Об этом соглашении</h3>
+  <p>Это соглашение между вами и huspicysoup, независимым разработчиком игры Tuanzi Dig! («игра»). Скачивая игру или играя в неё, вы принимаете это соглашение. Если вы не согласны, пожалуйста, не пользуйтесь игрой. Также действуют условия магазина, из которого вы её получили: <a href="https://play.google.com/about/play-terms/" target="_blank" rel="noopener">Условия использования Google Play</a> или, для App Store, <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Лицензионное соглашение Apple с конечным пользователем</a>. Как обрабатываются данные, описано в нашей <a class="pplink" href="../tuanzi-dig-privacy/">Политике конфиденциальности</a>. Ничто в этом соглашении не ограничивает права, которые дают вам законы о защите прав потребителей вашей страны.</p>
+
+  <h3>2. Кто может играть</h3>
+  <p>Игра предназначена для игроков от 13 лет. Если вы ещё не достигли совершеннолетия по законам вашей страны, прочитайте это соглашение вместе с родителем или опекуном и спросите их разрешения перед любой покупкой.</p>
+
+  <h3>3. Лицензия на игру</h3>
+  <p>Мы предоставляем вам личную, неисключительную, непередаваемую и отзывную лицензию на установку игры на устройства, которыми вы владеете или управляете, и на игру в некоммерческих целях. Игра не продаётся, а предоставляется по лицензии. Вы не можете копировать, продавать, сдавать в аренду или распространять игру, а также декомпилировать или изменять её, кроме случаев, прямо разрешённых законом.</p>
+
+  <h3>4. Звёздный сахар и другие игровые предметы</h3>
+  <p>Звёздный сахар, самоцветы, билеты, осколки, снаряжение и другие игровые предметы («предметы») — часть игры, а не ваша собственность. Вы получаете ограниченное право использовать их в игре. У предметов нет денежной стоимости: их нельзя обменять на деньги или товары, продать или передать другим игрокам или за пределы игры. Звёздный сахар тратится на капсулы. Выданный или использованный предмет считается израсходованным. Чтобы игра оставалась честной и интересной, мы можем менять баланс, в том числе действие предметов и способы их получения.</p>
+
+  <h3>5. Покупки и возвраты</h3>
+  <ul>
+    <li>Все покупки совершаются через Google Play или App Store по их условиям оплаты. Магазин показывает цену в местной валюте до оплаты.</li>
+    <li>Возвраты оформляет магазин по своим правилам: запросите возврат через <a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener">Google Play</a> или <a href="https://support.apple.com/118223" target="_blank" rel="noopener">Apple</a>. Мы не получаем ваши платёжные данные, поэтому не можем вернуть деньги сами.</li>
+    <li><strong>Месячная карта · 30 дн.:</strong> сразу даёт звёздный сахар, затем 30 дней по одной награде в день в игре. Не продлевается автоматически. Награду, не полученную в свой день, позже забрать нельзя.</li>
+    <li><strong>Пропуск экспедиции:</strong> открывает премиальную линию наград только текущего 30-дневного сезона.</li>
+    <li>Разовые покупки привязаны к вашему аккаунту магазина, их можно вернуть кнопкой <strong>«Восстановить покупки»</strong> в настройках. Звёздный сахар, билеты и другие предметы, уже выданные в ваше сохранение, при восстановлении повторно не выдаются.</li>
+    <li>Если деньги списаны, а предметы не пришли, напишите нам и укажите номер заказа (идентификатор заказа Google Play или чек Apple) — мы поможем. Вы также можете запросить возврат напрямую в магазине.</li>
+  </ul>
+
+  <h3>6. Капсулы (случайные награды)</h3>
+  <p>Капсулы дают случайное снаряжение. Шансы для каждой редкости и гарантированное число попыток видны на странице <strong>«Шансы и гарант»</strong> рядом с капсулами ещё до попытки. Повторное снаряжение превращается в осколки. Если шансы изменятся, мы обновим эту страницу до того, как изменения вступят в силу.</p>
+
+  <h3>7. Видео с наградой</h3>
+  <p>Видео воспроизводится, только если вы сами решили его посмотреть. Награда выдаётся после окончания видео. Если закрыть его раньше или оно не загрузится, награды не будет, а дневная попытка не расходуется. Видео доступны не всегда: это зависит от сети, региона и ваших настроек конфиденциальности. У каждой награды есть дневной лимит. <strong>«Без видео (навсегда)»</strong> позволяет получать эти награды без просмотра, с теми же дневными лимитами.</p>
+
+  <h3>8. Ваше сохранение</h3>
+  <p>Прогресс хранится только на вашем устройстве. Аккаунтов и облачных сохранений нет. Удаление игры или очистка её данных стирает прогресс, и мы не можем его восстановить. Резервные копии устройства (например, Android или iCloud) работают по вашим системным настройкам. Подробнее — в <a class="pplink" href="../tuanzi-dig-privacy/">Политике конфиденциальности</a>.</p>
+
+  <h3>9. Честная игра</h3>
+  <p>Пожалуйста, не используйте читы, взломы и изменённые версии игры, не меняйте сохранения, покупки и награды за рекламу и не пользуйтесь ошибками. Если найдёте ошибку, будем рады о ней узнать. Мы можем исправлять такие проблемы в обновлениях.</p>
+
+  <h3>10. Наш контент</h3>
+  <p>Весь контент игры — графика, персонажи, музыка, звуки, тексты и код — принадлежит huspicysoup или её лицензиарам. Шрифты и сторонние компоненты используются по их собственным лицензиям.</p>
+
+  <h3>11. Изменения игры и ответственность</h3>
+  <p>Мы стараемся, чтобы игра работала стабильно, но в пределах, допустимых законом, она предоставляется «как есть», без каких-либо гарантий. Мы можем обновлять, менять или прекращать предоставление игры или её частей. В пределах, допустимых законом, мы не несём ответственности за косвенные убытки и за потерю сохранений на вашем устройстве.</p>
+
+  <h3>12. Изменения соглашения</h3>
+  <p>Если соглашение изменится, мы обновим эту страницу и дату вверху. Если вы продолжаете играть после изменения, действует новая редакция.</p>
+
+  <h3>13. Контакт</h3>
+  <p>Вопросы об этом соглашении: <a href="mailto:huspicysoup@gmail.com">huspicysoup@gmail.com</a></p>
+</section>
+
+<!-- ============================================================ Français -->
+<section class="pp" id="fr" lang="fr" data-title="Conditions d’utilisation · Tuanzi Dig!">
+  <h2>Conditions d’utilisation</h2>
+  <p class="meta">Dernière mise à jour : 18 décembre 2026<br>
+    Application : Tuanzi Dig! (团子大作战) pour Android et iOS<br>
+    Développeur : huspicysoup<br>
+    Contact : <a href="mailto:huspicysoup@gmail.com">huspicysoup@gmail.com</a></p>
+
+  <div class="short">
+    <h3>En bref</h3>
+    <ul>
+      <li>Le jeu est gratuit. Tous les achats sont facultatifs.</li>
+      <li>Le Sucre étoilé, les Gemmes, les Tickets et l’équipement ne servent que dans le jeu. Ils n’ont aucune valeur monétaire et ne peuvent pas être échangés contre de l’argent.</li>
+      <li>Les paiements et les remboursements sont gérés par Google Play ou l’App Store.</li>
+      <li>Votre sauvegarde est stockée uniquement sur votre appareil. Les achats uniques peuvent être restaurés, mais le reste de la progression est perdu si les données de l’app sont effacées.</li>
+    </ul>
+  </div>
+
+  <h3>1. À propos de ces conditions</h3>
+  <p>Ces conditions forment un accord entre vous et huspicysoup, le développeur indépendant de Tuanzi Dig! (« le jeu »). En téléchargeant le jeu ou en y jouant, vous les acceptez. Si vous ne les acceptez pas, merci de ne pas utiliser le jeu. Les conditions de la boutique où vous l’avez obtenu s’appliquent aussi : les <a href="https://play.google.com/about/play-terms/" target="_blank" rel="noopener">Conditions d’utilisation de Google Play</a> ou, sur l’App Store, le <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Contrat de licence utilisateur final des applications sous licence</a> d’Apple. Notre <a class="pplink" href="../tuanzi-dig-privacy/">Politique de confidentialité</a> explique comment les données sont traitées. Rien dans ces conditions ne limite les droits que vous accorde le droit de la consommation de votre pays.</p>
+
+  <h3>2. Qui peut jouer</h3>
+  <p>Le jeu s’adresse aux joueurs de 13 ans et plus. Si vous n’avez pas atteint l’âge de la majorité là où vous vivez, lisez ces conditions avec un parent ou un tuteur et demandez-lui son accord avant tout achat.</p>
+
+  <h3>3. Votre licence</h3>
+  <p>Nous vous accordons une licence personnelle, non exclusive, non transférable et révocable pour installer le jeu sur les appareils que vous possédez ou contrôlez et y jouer à des fins non commerciales. Le jeu vous est concédé sous licence, il n’est pas vendu. Vous ne pouvez pas le copier, le vendre, le louer ou le redistribuer, ni le décompiler ou le modifier, sauf si la loi l’autorise expressément.</p>
+
+  <h3>4. Sucre étoilé et autres objets du jeu</h3>
+  <p>Le Sucre étoilé, les Gemmes, les Tickets, les Éclats, l’équipement et les autres objets du jeu (les « objets ») font partie du jeu et ne sont pas votre propriété. Vous obtenez un droit limité de les utiliser dans le jeu. Les objets n’ont aucune valeur monétaire : ils ne peuvent être échangés contre de l’argent ou des biens, ni vendus ou transférés à d’autres joueurs ou hors du jeu. Le Sucre étoilé sert aux tirages Gacha. Un objet livré ou utilisé est considéré comme consommé. Pour garder le jeu équitable et amusant, nous pouvons ajuster son équilibre, y compris l’effet des objets et la façon de les obtenir.</p>
+
+  <h3>5. Achats et remboursements</h3>
+  <ul>
+    <li>Tous les achats se font via Google Play ou l’App Store et suivent les conditions de paiement de la boutique. Celle-ci affiche le prix dans votre devise avant le paiement.</li>
+    <li>Les remboursements sont traités par la boutique selon sa propre politique : faites la demande via <a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener">Google Play</a> ou <a href="https://support.apple.com/118223" target="_blank" rel="noopener">Apple</a>. Nous ne recevons jamais vos informations de paiement et ne pouvons donc pas rembourser nous-mêmes.</li>
+    <li><strong>Carte mensuelle · 30 j :</strong> donne du Sucre étoilé tout de suite, puis une récompense par jour dans le jeu pendant 30 jours. Elle ne se renouvelle pas automatiquement. Une récompense non récupérée le jour même ne peut pas l’être plus tard.</li>
+    <li><strong>Pass Expédition actuel :</strong> débloque uniquement la piste de récompenses premium de la saison de 30 jours en cours.</li>
+    <li>Les achats uniques sont liés à votre compte de boutique et peuvent être récupérés avec <strong>Restaurer les achats</strong> dans les Paramètres. Le Sucre étoilé, les Tickets et les autres objets déjà livrés dans votre sauvegarde ne sont pas livrés une seconde fois lors d’une restauration.</li>
+    <li>Si vous avez été débité sans recevoir vos objets, écrivez-nous avec le numéro de commande (ID de commande Google Play ou reçu Apple) et nous vous aiderons. Vous pouvez aussi demander un remboursement directement à la boutique.</li>
+  </ul>
+
+  <h3>6. Gacha (récompenses aléatoires)</h3>
+  <p>Les tirages Gacha donnent de l’équipement aléatoire. Les taux de chaque rareté et les nombres de tirages garantis sont affichés sur la page <strong>Taux et garanties</strong>, à côté du Gacha, avant le tirage. L’équipement en double se transforme en Éclats. Si les taux changent, nous mettons cette page à jour avant que le changement ne s’applique.</p>
+
+  <h3>7. Vidéos récompensées</h3>
+  <p>Une vidéo ne se lance que si vous choisissez de la regarder. La récompense est donnée à la fin de la vidéo. Si vous la fermez avant ou si elle ne se charge pas, vous n’obtenez pas de récompense et le compteur du jour n’est pas utilisé. Les vidéos ne sont pas toujours disponibles : cela dépend de votre réseau, de votre région et de vos choix de confidentialité. Chaque récompense a une limite quotidienne. <strong>Sans vidéos (permanent)</strong> permet d’obtenir ces récompenses sans regarder de vidéo, avec les mêmes limites quotidiennes.</p>
+
+  <h3>8. Votre sauvegarde</h3>
+  <p>Votre progression est enregistrée uniquement sur votre appareil. Il n’y a ni compte ni sauvegarde dans le cloud. Désinstaller le jeu ou effacer ses données supprime votre progression, et nous ne pouvons pas la récupérer. Les sauvegardes de l’appareil (comme la sauvegarde Android ou iCloud) suivent vos réglages système. Voir la <a class="pplink" href="../tuanzi-dig-privacy/">Politique de confidentialité</a> pour plus de détails.</p>
+
+  <h3>9. Jeu loyal</h3>
+  <p>Merci de ne pas utiliser de triches, de hacks ou de versions modifiées du jeu, de ne pas modifier les sauvegardes, les achats ou les récompenses publicitaires, et de ne pas exploiter les bugs. Si vous trouvez un bug, n’hésitez pas à nous le signaler. Nous pouvons corriger ces problèmes lors des mises à jour.</p>
+
+  <h3>10. Notre contenu</h3>
+  <p>Tout le contenu du jeu (graphismes, personnages, musique, sons, textes et code) appartient à huspicysoup ou à ses concédants de licence. Les polices et les composants tiers du jeu sont utilisés selon leurs propres licences.</p>
+
+  <h3>11. Évolution du jeu et responsabilité</h3>
+  <p>Nous faisons de notre mieux pour que le jeu fonctionne bien, mais dans la mesure permise par la loi, il est fourni « tel quel », sans garantie d’aucune sorte. Nous pouvons mettre à jour, modifier ou cesser de proposer le jeu ou une partie du jeu. Dans la mesure permise par la loi, nous ne sommes pas responsables des pertes indirectes ou consécutives, ni de la perte des sauvegardes stockées sur votre appareil.</p>
+
+  <h3>12. Modifications de ces conditions</h3>
+  <p>Si ces conditions changent, nous mettrons à jour cette page et la date en haut. Si vous continuez à jouer après un changement, les nouvelles conditions s’appliquent.</p>
+
+  <h3>13. Contact</h3>
+  <p>Questions sur ces conditions : <a href="mailto:huspicysoup@gmail.com">huspicysoup@gmail.com</a></p>
+</section>
+
+<!-- ============================================================ Deutsch -->
+<section class="pp" id="de" lang="de" data-title="Nutzungsbedingungen · Tuanzi Dig!">
+  <h2>Nutzungsbedingungen</h2>
+  <p class="meta">Zuletzt aktualisiert: 18. Dezember 2026<br>
+    App: Tuanzi Dig! (团子大作战) für Android und iOS<br>
+    Entwickler: huspicysoup<br>
+    Kontakt: <a href="mailto:huspicysoup@gmail.com">huspicysoup@gmail.com</a></p>
+
+  <div class="short">
+    <h3>Kurz gesagt</h3>
+    <ul>
+      <li>Das Spiel ist kostenlos. Alle Käufe sind freiwillig.</li>
+      <li>Sternzucker, Edelsteine, Tickets und Ausrüstung gelten nur im Spiel. Sie haben keinen Geldwert und können nicht in Geld umgetauscht werden.</li>
+      <li>Zahlungen und Erstattungen laufen über Google Play oder den App Store.</li>
+      <li>Dein Spielstand wird nur auf deinem Gerät gespeichert. Einmalkäufe lassen sich wiederherstellen, der übrige Fortschritt geht aber verloren, wenn die App-Daten gelöscht werden.</li>
+    </ul>
+  </div>
+
+  <h3>1. Über diese Bedingungen</h3>
+  <p>Diese Bedingungen sind eine Vereinbarung zwischen dir und huspicysoup, dem unabhängigen Entwickler von Tuanzi Dig! („das Spiel“). Mit dem Herunterladen oder Spielen stimmst du ihnen zu. Wenn du nicht zustimmst, nutze das Spiel bitte nicht. Zusätzlich gelten die Bedingungen des Stores, aus dem du das Spiel hast: die <a href="https://play.google.com/about/play-terms/" target="_blank" rel="noopener">Nutzungsbedingungen von Google Play</a> oder im App Store Apples <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Lizenzvertrag für Endbenutzer lizenzierter Apps</a>. Wie Daten verarbeitet werden, steht in unserer <a class="pplink" href="../tuanzi-dig-privacy/">Datenschutzerklärung</a>. Nichts in diesen Bedingungen schränkt deine Rechte aus dem Verbraucherschutzrecht deines Landes ein.</p>
+
+  <h3>2. Wer spielen darf</h3>
+  <p>Das Spiel richtet sich an Spieler ab 13 Jahren. Wenn du nach dem Recht deines Wohnorts noch nicht volljährig bist, lies diese Bedingungen bitte mit einem Elternteil oder Erziehungsberechtigten und frag vor jedem Kauf um Erlaubnis.</p>
+
+  <h3>3. Deine Lizenz</h3>
+  <p>Wir gewähren dir eine persönliche, nicht ausschließliche, nicht übertragbare und widerrufliche Lizenz, das Spiel auf Geräten zu installieren, die dir gehören oder die du kontrollierst, und es zu nicht kommerziellen Zwecken zu spielen. Das Spiel wird lizenziert, nicht verkauft. Du darfst es nicht kopieren, verkaufen, vermieten oder weiterverbreiten und nicht dekompilieren oder verändern, außer wenn das Gesetz dies ausdrücklich erlaubt.</p>
+
+  <h3>4. Sternzucker und andere Spielgegenstände</h3>
+  <p>Sternzucker, Edelsteine, Tickets, Splitter, Ausrüstung und andere Spielgegenstände („Gegenstände“) sind Teil des Spiels und nicht dein Eigentum. Du erhältst ein beschränktes Recht, sie im Spiel zu nutzen. Gegenstände haben keinen Geldwert. Sie können nicht gegen Geld oder Waren getauscht und nicht an andere Spieler oder außerhalb des Spiels verkauft oder übertragen werden. Sternzucker wird für Gacha-Ziehungen verwendet. Ein ausgelieferter oder benutzter Gegenstand gilt als verbraucht. Damit das Spiel fair und unterhaltsam bleibt, können wir die Spielbalance anpassen, auch die Wirkung von Gegenständen und wie man sie bekommt.</p>
+
+  <h3>5. Käufe und Erstattungen</h3>
+  <ul>
+    <li>Alle Käufe erfolgen über Google Play oder den App Store und unterliegen deren Zahlungsbedingungen. Der Store zeigt den Preis vor der Zahlung in deiner Landeswährung an.</li>
+    <li>Erstattungen bearbeitet der Store nach seinen eigenen Regeln: Beantrage sie über <a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener">Google Play</a> oder <a href="https://support.apple.com/118223" target="_blank" rel="noopener">Apple</a>. Wir erhalten nie deine Zahlungsdaten und können deshalb selbst keine Erstattungen vornehmen.</li>
+    <li><strong>Monatskarte · 30 Tage:</strong> gibt sofort Sternzucker, danach 30 Tage lang eine Belohnung pro Tag im Spiel. Sie verlängert sich nicht automatisch. Eine Tagesbelohnung, die nicht am selben Tag abgeholt wird, kann später nicht mehr abgeholt werden.</li>
+    <li><strong>Aktueller Expeditionspass:</strong> schaltet nur die Premium-Belohnungsleiste der laufenden 30-Tage-Saison frei.</li>
+    <li>Einmalkäufe sind mit deinem Store-Konto verknüpft und lassen sich in den Einstellungen mit <strong>Käufe wiederherstellen</strong> zurückholen. Sternzucker, Tickets und andere Gegenstände, die schon in deinem Spielstand gelandet sind, werden beim Wiederherstellen nicht erneut ausgeliefert.</li>
+    <li>Wenn dir etwas berechnet wurde, du die Gegenstände aber nicht erhalten hast, schreib uns mit der Bestellnummer (Google-Play-Bestell-ID oder Apple-Beleg) und wir helfen dir. Du kannst auch direkt beim Store eine Erstattung beantragen.</li>
+  </ul>
+
+  <h3>6. Gacha (zufällige Belohnungen)</h3>
+  <p>Gacha-Ziehungen geben zufällige Ausrüstung. Die Chancen jeder Seltenheit und die garantierten Ziehungszahlen stehen vor dem Ziehen auf der Seite <strong>Chancen &amp; Garantie</strong> neben dem Gacha. Doppelte Ausrüstung wird zu Splittern. Ändern sich die Chancen, aktualisieren wir diese Seite, bevor die Änderung wirksam wird.</p>
+
+  <h3>7. Belohnungsvideos</h3>
+  <p>Ein Video läuft nur, wenn du dich dafür entscheidest. Die Belohnung gibt es, wenn das Video zu Ende ist. Schließt du es vorher oder lädt es nicht, bekommst du keine Belohnung und der Tageszähler wird nicht verbraucht. Videos sind nicht immer verfügbar: Das hängt von Netzwerk, Region und deinen Datenschutzeinstellungen ab. Jede Belohnung hat ein Tageslimit. Mit <strong>Ohne Videos (dauerhaft)</strong> bekommst du diese Belohnungen ohne Video, mit denselben Tageslimits.</p>
+
+  <h3>8. Dein Spielstand</h3>
+  <p>Dein Fortschritt wird nur auf deinem Gerät gespeichert. Es gibt kein Konto und keinen Cloud-Spielstand. Wenn du das Spiel deinstallierst oder seine Daten löschst, ist der Fortschritt weg, und wir können ihn nicht wiederherstellen. Gerätesicherungen (etwa Android-Backup oder iCloud) richten sich nach deinen Systemeinstellungen. Details in der <a class="pplink" href="../tuanzi-dig-privacy/">Datenschutzerklärung</a>.</p>
+
+  <h3>9. Faires Spielen</h3>
+  <p>Bitte nutze keine Cheats, Hacks oder veränderten Spielversionen, manipuliere keine Spielstände, Käufe oder Werbebelohnungen und nutze keine Fehler aus. Wenn du einen Fehler findest, freuen wir uns über einen Hinweis. Solche Probleme können wir mit Updates beheben.</p>
+
+  <h3>10. Unsere Inhalte</h3>
+  <p>Alle Inhalte des Spiels, darunter Grafik, Figuren, Musik, Sounds, Texte und Code, gehören huspicysoup oder seinen Lizenzgebern. Schriften und Komponenten Dritter werden unter ihren eigenen Lizenzen genutzt.</p>
+
+  <h3>11. Änderungen am Spiel und Haftung</h3>
+  <p>Wir bemühen uns, dass das Spiel gut läuft, aber soweit gesetzlich zulässig wird es „wie besehen“ und ohne jede Gewährleistung bereitgestellt. Wir können das Spiel oder Teile davon aktualisieren, ändern oder einstellen. Soweit gesetzlich zulässig haften wir nicht für indirekte Schäden oder Folgeschäden und nicht für den Verlust von Spielständen auf deinem Gerät.</p>
+
+  <h3>12. Änderungen dieser Bedingungen</h3>
+  <p>Wenn sich diese Bedingungen ändern, aktualisieren wir diese Seite und das Datum oben. Spielst du nach einer Änderung weiter, gelten die neuen Bedingungen.</p>
+
+  <h3>13. Kontakt</h3>
+  <p>Fragen zu diesen Bedingungen: <a href="mailto:huspicysoup@gmail.com">huspicysoup@gmail.com</a></p>
+</section>
+
+<!-- ============================================================ Español -->
+<section class="pp" id="es" lang="es" data-title="Términos de uso · Tuanzi Dig!">
+  <h2>Términos de uso</h2>
+  <p class="meta">Última actualización: 18 de diciembre de 2026<br>
+    Aplicación: Tuanzi Dig! (团子大作战) para Android e iOS<br>
+    Desarrollador: huspicysoup<br>
+    Contacto: <a href="mailto:huspicysoup@gmail.com">huspicysoup@gmail.com</a></p>
+
+  <div class="short">
+    <h3>En resumen</h3>
+    <ul>
+      <li>El juego es gratuito. Todas las compras son opcionales.</li>
+      <li>El Azúcar Estelar, las Gemas, los Boletos y el equipo solo sirven dentro del juego. No tienen valor monetario y no se pueden cambiar por dinero.</li>
+      <li>Los pagos y reembolsos los gestiona Google Play o la App Store.</li>
+      <li>Tu partida se guarda solo en tu dispositivo. Las compras únicas se pueden restaurar, pero el resto del progreso se pierde si se borran los datos de la app.</li>
+    </ul>
+  </div>
+
+  <h3>1. Sobre estos términos</h3>
+  <p>Estos términos son un acuerdo entre tú y huspicysoup, el desarrollador independiente de Tuanzi Dig! («el juego»). Al descargar o jugar el juego, los aceptas. Si no estás de acuerdo, no uses el juego. También se aplican los términos de la tienda donde lo obtuviste: los <a href="https://play.google.com/about/play-terms/" target="_blank" rel="noopener">Términos del Servicio de Google Play</a> o, en la App Store, el <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Contrato de licencia de usuario final de aplicaciones con licencia</a> de Apple. Nuestra <a class="pplink" href="../tuanzi-dig-privacy/">Política de privacidad</a> explica cómo se tratan los datos. Nada en estos términos limita los derechos que te otorgan las leyes de protección al consumidor de tu país.</p>
+
+  <h3>2. Quién puede jugar</h3>
+  <p>El juego está pensado para jugadores de 13 años o más. Si no has alcanzado la mayoría de edad donde vives, lee estos términos con tu madre, padre o tutor y pídele permiso antes de comprar nada.</p>
+
+  <h3>3. Tu licencia de uso</h3>
+  <p>Te otorgamos una licencia personal, no exclusiva, intransferible y revocable para instalar el juego en dispositivos que te pertenezcan o controles y jugarlo con fines no comerciales. El juego se te concede bajo licencia, no se te vende. No puedes copiarlo, venderlo, alquilarlo ni redistribuirlo, ni descompilarlo o modificarlo, salvo que la ley lo permita expresamente.</p>
+
+  <h3>4. Azúcar Estelar y otros objetos del juego</h3>
+  <p>El Azúcar Estelar, las Gemas, los Boletos, los Fragmentos, el equipo y demás objetos del juego («objetos») forman parte del juego y no son de tu propiedad. Obtienes un derecho limitado a usarlos dentro del juego. Los objetos no tienen valor monetario: no se pueden cambiar por dinero ni bienes, ni venderse o transferirse a otros jugadores o fuera del juego. El Azúcar Estelar se usa para tiradas de Gacha. Un objeto entregado o usado se considera consumido. Para que el juego siga siendo justo y divertido, podemos ajustar su equilibrio, incluido lo que hacen los objetos y cómo se consiguen.</p>
+
+  <h3>5. Compras y reembolsos</h3>
+  <ul>
+    <li>Todas las compras se hacen a través de Google Play o la App Store y siguen sus condiciones de pago. La tienda muestra el precio en tu moneda local antes de pagar.</li>
+    <li>Los reembolsos los gestiona la tienda según su propia política: solicítalos a través de <a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener">Google Play</a> o <a href="https://support.apple.com/118223" target="_blank" rel="noopener">Apple</a>. Nunca recibimos tus datos de pago, así que no podemos hacer reembolsos nosotros.</li>
+    <li><strong>Tarjeta Mensual · 30 días:</strong> da Azúcar Estelar al instante y luego una recompensa al día en el juego durante 30 días. No se renueva automáticamente. Una recompensa diaria que no se reclame ese día no se puede reclamar después.</li>
+    <li><strong>Pase de Expedición actual:</strong> desbloquea solo la línea de recompensas premium de la temporada de 30 días en curso.</li>
+    <li>Las compras únicas están vinculadas a tu cuenta de la tienda y se pueden recuperar con <strong>Restaurar compras</strong> en Ajustes. El Azúcar Estelar, los Boletos y otros objetos ya entregados a tu partida no se vuelven a entregar al restaurar.</li>
+    <li>Si se te cobró pero no recibiste los objetos, escríbenos con el número de pedido (ID de pedido de Google Play o recibo de Apple) y te ayudaremos. También puedes pedir el reembolso directamente a la tienda.</li>
+  </ul>
+
+  <h3>6. Gacha (recompensas aleatorias)</h3>
+  <p>Las tiradas de Gacha dan equipo aleatorio. Las probabilidades de cada rareza y las tiradas garantizadas se muestran en la página <strong>Probabilidades</strong>, junto al Gacha, antes de tirar. El equipo repetido se convierte en Fragmentos. Si las probabilidades cambian, actualizamos esa página antes de que el cambio entre en vigor.</p>
+
+  <h3>7. Vídeos con recompensa</h3>
+  <p>Un vídeo solo se reproduce si eliges verlo. La recompensa se da cuando termina el vídeo. Si lo cierras antes o no se carga, no hay recompensa y no se gasta el uso del día. Los vídeos no siempre están disponibles: depende de tu red, tu región y tus opciones de privacidad. Cada recompensa tiene un límite diario. <strong>Sin videos (permanente)</strong> te permite reclamar estas recompensas sin ver el vídeo, con los mismos límites diarios.</p>
+
+  <h3>8. Tu partida guardada</h3>
+  <p>Tu progreso se guarda solo en tu dispositivo. No hay cuenta ni guardado en la nube. Desinstalar el juego o borrar sus datos elimina tu progreso, y no podemos recuperarlo. Las copias de seguridad del dispositivo (como la de Android o iCloud) siguen tus ajustes del sistema. Consulta la <a class="pplink" href="../tuanzi-dig-privacy/">Política de privacidad</a> para más detalles.</p>
+
+  <h3>9. Juego limpio</h3>
+  <p>No uses trucos, hacks ni versiones modificadas del juego, no alteres partidas guardadas, compras ni recompensas de anuncios y no aproveches errores. Si encuentras un error, nos encantará saberlo. Podemos corregir estos problemas en actualizaciones.</p>
+
+  <h3>10. Nuestro contenido</h3>
+  <p>Todo el contenido del juego, incluidos gráficos, personajes, música, sonidos, textos y código, pertenece a huspicysoup o a sus licenciantes. Las fuentes y los componentes de terceros se usan conforme a sus propias licencias.</p>
+
+  <h3>11. Cambios en el juego y responsabilidad</h3>
+  <p>Nos esforzamos por que el juego funcione bien, pero en la medida que permita la ley, se ofrece «tal cual», sin garantías de ningún tipo. Podemos actualizar, cambiar o dejar de ofrecer el juego o partes de él. En la medida que permita la ley, no somos responsables de pérdidas indirectas o consecuentes ni de la pérdida de partidas guardadas en tu dispositivo.</p>
+
+  <h3>12. Cambios en estos términos</h3>
+  <p>Si estos términos cambian, actualizaremos esta página y la fecha de arriba. Si sigues jugando después de un cambio, se aplican los nuevos términos.</p>
+
+  <h3>13. Contacto</h3>
+  <p>Preguntas sobre estos términos: <a href="mailto:huspicysoup@gmail.com">huspicysoup@gmail.com</a></p>
+</section>
+
+<!-- ============================================================ Português -->
+<section class="pp" id="pt" lang="pt-BR" data-title="Termos de Uso · Tuanzi Dig!">
+  <h2>Termos de Uso</h2>
+  <p class="meta">Última atualização: 18 de dezembro de 2026<br>
+    App: Tuanzi Dig! (团子大作战) para Android e iOS<br>
+    Desenvolvedor: huspicysoup<br>
+    Contato: <a href="mailto:huspicysoup@gmail.com">huspicysoup@gmail.com</a></p>
+
+  <div class="short">
+    <h3>Resumo</h3>
+    <ul>
+      <li>O jogo é gratuito. Todas as compras são opcionais.</li>
+      <li>Açúcar Estelar, Gemas, Tíquetes e equipamentos só funcionam dentro do jogo. Não têm valor em dinheiro e não podem ser trocados por dinheiro.</li>
+      <li>Pagamentos e reembolsos são feitos pelo Google Play ou pela App Store.</li>
+      <li>Seu progresso fica salvo só no seu aparelho. Compras únicas podem ser restauradas, mas o restante do progresso se perde se os dados do app forem apagados.</li>
+    </ul>
+  </div>
+
+  <h3>1. Sobre estes termos</h3>
+  <p>Estes termos são um acordo entre você e huspicysoup, o desenvolvedor independente de Tuanzi Dig! (“o jogo”). Ao baixar ou jogar o jogo, você concorda com eles. Se não concordar, não use o jogo. Os termos da loja onde você obteve o jogo também se aplicam: os <a href="https://play.google.com/about/play-terms/" target="_blank" rel="noopener">Termos de Serviço do Google Play</a> ou, na App Store, o <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Contrato de Licença de Usuário Final de Aplicativos Licenciados</a> da Apple. Nossa <a class="pplink" href="../tuanzi-dig-privacy/">Política de privacidade</a> explica como os dados são tratados. Nada nestes termos limita os direitos que as leis de defesa do consumidor do seu país lhe garantem.</p>
+
+  <h3>2. Quem pode jogar</h3>
+  <p>O jogo é destinado a jogadores com 13 anos ou mais. Se você ainda não atingiu a maioridade onde mora, leia estes termos com seus pais ou responsável e peça permissão antes de comprar qualquer coisa.</p>
+
+  <h3>3. Sua licença de uso</h3>
+  <p>Concedemos a você uma licença pessoal, não exclusiva, intransferível e revogável para instalar o jogo em aparelhos que você possui ou controla e jogá-lo para fins não comerciais. O jogo é licenciado, não vendido. Você não pode copiar, vender, alugar ou redistribuir o jogo, nem descompilá-lo ou modificá-lo, exceto quando a lei permitir expressamente.</p>
+
+  <h3>4. Açúcar Estelar e outros itens do jogo</h3>
+  <p>Açúcar Estelar, Gemas, Tíquetes, Fragmentos, equipamentos e outros itens do jogo (“itens”) fazem parte do jogo e não são sua propriedade. Você recebe um direito limitado de usá-los no jogo. Os itens não têm valor em dinheiro: não podem ser trocados por dinheiro ou bens, nem vendidos ou transferidos para outros jogadores ou para fora do jogo. O Açúcar Estelar é usado em giros de Gacha. Um item entregue ou usado é considerado consumido. Para manter o jogo justo e divertido, podemos ajustar o equilíbrio do jogo, inclusive o que os itens fazem e como são obtidos.</p>
+
+  <h3>5. Compras e reembolsos</h3>
+  <ul>
+    <li>Todas as compras são feitas pelo Google Play ou pela App Store e seguem os termos de pagamento da loja. A loja mostra o preço na sua moeda local antes do pagamento.</li>
+    <li>Os reembolsos são tratados pela loja conforme a política dela: peça pelo <a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener">Google Play</a> ou pela <a href="https://support.apple.com/118223" target="_blank" rel="noopener">Apple</a>. Nunca recebemos seus dados de pagamento, então não podemos fazer reembolsos nós mesmos.</li>
+    <li><strong>Cartão Mensal · 30 dias:</strong> dá Açúcar Estelar na hora e depois uma recompensa por dia no jogo durante 30 dias. Não renova automaticamente. Uma recompensa diária não resgatada no dia não pode ser resgatada depois.</li>
+    <li><strong>Passe de Expedição atual:</strong> desbloqueia apenas a trilha de recompensas premium da temporada de 30 dias em andamento.</li>
+    <li>Compras únicas ficam vinculadas à sua conta da loja e podem ser recuperadas com <strong>Restaurar compras</strong> nas Configurações. Açúcar Estelar, Tíquetes e outros itens já entregues ao seu progresso não são entregues de novo ao restaurar.</li>
+    <li>Se você foi cobrado e não recebeu os itens, escreva para nós com o número do pedido (ID do pedido do Google Play ou recibo da Apple) e vamos ajudar. Você também pode pedir o reembolso diretamente à loja.</li>
+  </ul>
+
+  <h3>6. Gacha (recompensas aleatórias)</h3>
+  <p>Os giros de Gacha dão equipamentos aleatórios. As chances de cada raridade e os giros garantidos aparecem na página <strong>Chances e garantia</strong>, ao lado do Gacha, antes de girar. Equipamentos repetidos viram Fragmentos. Se as chances mudarem, atualizamos essa página antes que a mudança entre em vigor.</p>
+
+  <h3>7. Vídeos com recompensa</h3>
+  <p>Um vídeo só é exibido quando você escolhe assistir. A recompensa é dada quando o vídeo termina. Se você fechar antes ou ele não carregar, não há recompensa e o uso do dia não é gasto. Os vídeos nem sempre estão disponíveis: isso depende da sua rede, região e escolhas de privacidade. Cada recompensa tem um limite diário. <strong>Pular Vídeos (Permanente)</strong> permite resgatar essas recompensas sem assistir, com os mesmos limites diários.</p>
+
+  <h3>8. Seu progresso salvo</h3>
+  <p>Seu progresso fica salvo só no seu aparelho. Não há conta nem salvamento na nuvem. Desinstalar o jogo ou apagar os dados dele apaga seu progresso, e não conseguimos recuperá-lo. Os backups do aparelho (como o backup do Android ou o iCloud) seguem as configurações do seu sistema. Veja a <a class="pplink" href="../tuanzi-dig-privacy/">Política de privacidade</a> para mais detalhes.</p>
+
+  <h3>9. Jogo limpo</h3>
+  <p>Não use trapaças, hacks ou versões modificadas do jogo, não altere dados salvos, compras ou recompensas de anúncios e não explore bugs. Se encontrar um bug, adoraríamos saber. Podemos corrigir esses problemas em atualizações.</p>
+
+  <h3>10. Nosso conteúdo</h3>
+  <p>Todo o conteúdo do jogo, incluindo arte, personagens, música, sons, textos e código, pertence a huspicysoup ou a seus licenciadores. Fontes e componentes de terceiros são usados conforme suas próprias licenças.</p>
+
+  <h3>11. Mudanças no jogo e responsabilidade</h3>
+  <p>Fazemos o possível para que o jogo funcione bem, mas, na medida permitida por lei, ele é oferecido “no estado em que se encontra”, sem garantias de qualquer tipo. Podemos atualizar, alterar ou deixar de oferecer o jogo ou partes dele. Na medida permitida por lei, não nos responsabilizamos por perdas indiretas ou consequentes, nem pela perda de dados salvos no seu aparelho.</p>
+
+  <h3>12. Mudanças nestes termos</h3>
+  <p>Se estes termos mudarem, atualizaremos esta página e a data no topo. Se você continuar jogando após uma mudança, os novos termos se aplicam.</p>
+
+  <h3>13. Contato</h3>
+  <p>Dúvidas sobre estes termos: <a href="mailto:huspicysoup@gmail.com">huspicysoup@gmail.com</a></p>
+</section>
+
+</main>
+
+<footer class="foot">© 2026 huspicysoup · <a href="../">huspicysoup.github.io</a></footer>
+
+<script>
+  // Show one language at a time. Order: ?lang=xx, #xx, the main site's saved language, the browser language, English.
+  (function () {
+    var codes = ['en', 'zh', 'zht', 'ja', 'ko', 'ru', 'fr', 'de', 'es', 'pt'];
+    var ok = function (c) { return codes.indexOf(c) >= 0; };
+    function pick() {
+      var q = /[?&]lang=([\w-]+)/.exec(location.search);
+      if (q && ok(q[1])) return q[1];
+      var h = location.hash.slice(1);
+      if (ok(h)) return h;
+      var s = null;
+      try { s = localStorage.getItem('hs-lang'); } catch (e) {}
+      if (ok(s)) return s;
+      var n = (navigator.language || 'en').toLowerCase();
+      if (n.indexOf('zh') === 0) return /tw|hk|mo|hant/.test(n) ? 'zht' : 'zh';
+      return ok(n.slice(0, 2)) ? n.slice(0, 2) : 'en';
+    }
+    var secs = document.querySelectorAll('.pp');
+    var tabs = document.querySelectorAll('.langs a');
+    function show(c) {
+      var cur = null;
+      for (var i = 0; i < secs.length; i++) {
+        var on = secs[i].id === c;
+        secs[i].hidden = !on;
+        if (on) cur = secs[i];
+      }
+      for (var j = 0; j < tabs.length; j++) tabs[j].setAttribute('aria-current', tabs[j].getAttribute('data-l') === c ? 'true' : 'false');
+      document.documentElement.lang = cur.getAttribute('lang');
+      document.title = cur.getAttribute('data-title');
+      document.getElementById('back').href = '../?lang=' + c;
+      var pl = document.querySelectorAll('a.pplink');
+      for (var p = 0; p < pl.length; p++) pl[p].href = '../tuanzi-dig-privacy/?lang=' + c;
+    }
+    for (var k = 0; k < tabs.length; k++) {
+      tabs[k].addEventListener('click', function (e) {
+        e.preventDefault();
+        var c = this.getAttribute('data-l');
+        show(c);
+        try { history.replaceState(null, '', '?lang=' + c); } catch (err) {}
+        try { localStorage.setItem('hs-lang', c); } catch (err) {}
+        window.scrollTo(0, 0);
+      });
+    }
+    show(pick());
+  })();
+</script>
+</body>
+</html>
